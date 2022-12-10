@@ -8,7 +8,8 @@
 
 ### Assumptions
 
-This example makes a few assumptions that may not be the same as how your local environment is configured. For example, any keyboard commands involving [`CTRL`] would be [`CMD`] for the Mac equivalent. The following assumptions are made:
+This example makes a few assumptions that may not be the same as how your local environment is configured.  
+The following assumptions are made:
 
 - webUI will be hosted at http://127.0.0.1:7860
 - openOutpaint will be hosted at http://127.0.0.1:3456
