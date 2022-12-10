@@ -187,7 +187,7 @@ This tool will generate white marching ants while an operation is in progress.
 - _Cursor Size_: adjusts the openOutpaint reticle size
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
 - _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details.
-- _Overmask Px_: programmatically adds x pixels of semi-random mask blotching over image boundary edges to attempt to increase coherence and camoflauge seams - please see [this discussion](https://github.com/zero01101/openOutpaint/discussions/27) for further information.
+- _Overmask Px_: programmatically adds x pixels of semi-random mask blotching over image boundary edges to attempt to increase coherence and camouflage seams - please see [this discussion](https://github.com/zero01101/openOutpaint/discussions/27) for further information.
 
 ### Img2Img
 
