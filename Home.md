@@ -2,26 +2,26 @@
 
 ### Start Here
 
-- [Guided step-by-step usage guide](./SBS-Guided-Example.md)
+- [Guided step-by-step usage guide](https://github.com/zero01101/openOutpaint/wiki/SBS-Guided-Example)
 
-- [Example Images](./Example%20Images.md)
+- [Example Images](https://github.com/zero01101/openOutpaint/wiki/Example-Images)
 
 ### Get Swimming
 
-- [Full usage manual](./Manual.md)
+- [Full usage manual](https://github.com/zero01101/openOutpaint/wiki/Manual)
 
-- [A few issues you may encounter](./known%20issues.md)
+- [A few issues you may encounter](https://github.com/zero01101/openOutpaint/wiki/known-issues)
 
 ### Dive Deep
 
-- [Code Documentation](./Code-Documentation.md)
+- [Code Documentation](https://github.com/zero01101/openOutpaint/wiki/Code-Documentation)
 
 ### Further Treading
 
-- [Collaborator Credits](./Collaborator%20Credits.md)
+- [Collaborator Credits](https://github.com/zero01101/openOutpaint/wiki/Collaborator-Credits)
 
-- [Version History](./Version%20History.md)
+- [Version History](https://github.com/zero01101/openOutpaint/wiki/Version-History)
 
-- [//todo](./todo.md)
+- [//todo](https://github.com/zero01101/openOutpaint/wiki/todo)
 
-- [hey what's with the fish](./hey%20whats%20with%20the%20fish.md)
+- [hey what's with the fish](https://github.com/zero01101/openOutpaint/wiki/hey-whats-with-the-fish)
