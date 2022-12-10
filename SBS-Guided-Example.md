@@ -35,7 +35,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ## Step-by-Step
 
-- In your webUI installation directory, open `webui-user.sh/bat` in a text editor, and ensure the line starting with `set COMMANDLINE_ARGS=` contains the following: `--api --cors-allow-origins=http://127.0.0.1:3456`, then save the file.
+- In your webUI installation directory, open `webui-user.bat/sh` in a text editor, and ensure the line starting with `set COMMANDLINE_ARGS=` contains the following: `--api --cors-allow-origins=http://127.0.0.1:3456`, then save the file.
 
 ![001 webui user bat](./images/usage/001%20webui%20user%20bat.png)
 
