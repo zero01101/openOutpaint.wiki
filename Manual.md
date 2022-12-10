@@ -199,7 +199,7 @@ Note that including "empty" space within an img2img reticle target will result i
 
 This tool will generate white marching ants while an operation is in progress.
 
-_PROTIP: try leaving your prompt completely empty, disable "Invert Mask", and use img2img over an existing dream section to get "variations" of the existing content_
+_PROTIP: try leaving your prompt completely empty, enable "Invert Mask", and use img2img over an existing dream section to get "variations" of the existing content_
 
 **Img2Img Context Menu**
 
@@ -207,7 +207,7 @@ _PROTIP: try leaving your prompt completely empty, disable "Invert Mask", and us
 
 - _Cursor Size_: adjusts the openOutpaint reticle size
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
-- _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details.
+- _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details. _If you are using img2img over a color brush sketch with the affect mask option enabled, disable this option._
 - _Inpaint Full Resolution_: enables or disables A1111 full resolution inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-at-full-resolution) for further details.
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
 - _Border Mask Gradient_: applies a soft gradient to the border mask if applied
