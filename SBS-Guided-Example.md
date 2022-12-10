@@ -1,4 +1,4 @@
-# Step-by-Step Guided Example
+# First Run Step-by-Step Guided Example
 
 ## Preface
 
@@ -21,7 +21,6 @@ You can host openOutpaint and/or webUI on completely different machines, specify
 This example also has the following prerequisites:
 
 - webUI at commit [44c46f0](https://github.com/AUTOMATIC1111/stable-diffusion-webui/commit/44c46f0ed395967cd3830dd481a2db759fda5b3b) or more recent
-- openOutpaint at v0.0.9/commit [0b5b018](https://github.com/zero01101/openOutpaint/commit/0b5b0188e43d447b387124599fca69256e946cd8) or more recent
 - model sd-v-1-5-inpainting.ckpt [3e16efc8](https://huggingface.co/runwayml/stable-diffusion-inpainting/tree/main) (and preferably the [SD1.5 VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse/tree/main) _([VAE installation instructions](https://www.reddit.com/r/StableDiffusion/comments/yao8ps/what_is_everyones_default_model_now/itc7j5w/?context=3)_))
 - SD webUI option `Eta noise seed delta` set to value `31337` - **note this is not a prerequisite of openOutpaint, but merely to get as-close-to-identical results to this example guide's output**
 
@@ -29,11 +28,17 @@ This example also has the following prerequisites:
 
 This example will be a step-by-step walkthrough with specific models, seeds, prompts, and other values used to ensure identical results are able to be achieved. Please don't deviate from the values supplied for anything not listed in the above assumptions section to ensure you receive the same output and essentially make sure all's working as expected.
 
+This example assumes that A1111 webUI is already installed and operational and that openOutpaint is _not_ installed or downloaded. Feel free to skip any steps related to downloading/extracting openOutpaint if you've already done so.
+
 The intent of this guide is by no means whatsoever to produce anything even remotely confusable with Art so don't expect a masterpiece, best quality, masterpiece, 4k, trending on artstation, greg rutkowski. This is merely a quick introduction to how openOutpaint's feature set works and is not a [comprehensive usage manual](https://github.com/zero01101/openOutpaint/wiki/Manual).
 
 Screenshots were taken using Firefox on Windows, so your browser may appear differently than some of the screenshots. This should not affect openOutpaint nor Stable Diffusion.
 
 ## Step-by-Step
+
+- Clone the openOutpaint repository by simply downloading the current codebase as a .zip file, then extract the contents of that .zip file to a new folder.
+
+![000 get zipfile](./images/usage/000%20get%20zipfile.png)
 
 - In your webUI installation directory, open `webui-user.bat/sh` in a text editor, and ensure the line starting with `set COMMANDLINE_ARGS=` contains the following: `--api --cors-allow-origins=http://127.0.0.1:3456`, then save the file.
 

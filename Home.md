@@ -2,7 +2,7 @@
 
 ### Start Here
 
-- [Guided step-by-step usage guide](https://github.com/zero01101/openOutpaint/wiki/SBS-Guided-Example)
+- [Guided step-by-step usage tutorial](https://github.com/zero01101/openOutpaint/wiki/SBS-Guided-Example)
 
 - [Example Images](https://github.com/zero01101/openOutpaint/wiki/Example-Images)
 
