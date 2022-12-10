@@ -2,6 +2,10 @@
 
 ## Preface
 
+### Disclaimers
+
+__EXACTNESS OF IMAGE IS NOT GUARANTEED, PARTICULARLY IF USING XFORMERS__ and probably many other options but xformers is infamous for being somewhat nondeterministic
+
 ### Assumptions
 
 This example makes a few assumptions that may not be the same as how your local environment is configured. For example, any keyboard commands involving [`CTRL`] would be [`CMD`] for the Mac equivalent. The following assumptions are made:
@@ -9,16 +13,16 @@ This example makes a few assumptions that may not be the same as how your local 
 - webUI will be hosted at http://127.0.0.1:7860
 - openOutpaint will be hosted at http://127.0.0.1:3456
 
-Obviously you can host openOutpaint and/or webUI on completely different machines, specify alternative ports, require HTTPS, etc - if so, simply use the value appropriate to your installation instead of the defaults listed above.
+You can host openOutpaint and/or webUI on completely different machines, specify alternative ports, require HTTPS, etc - if you're doing so, simply use the value appropriate to your installation instead of the defaults listed above.
 
 ### Prerequisites
 
-This example also has the following prerequisites
+This example also has the following prerequisites:
 
 - webUI at commit [44c46f0](https://github.com/AUTOMATIC1111/stable-diffusion-webui/commit/44c46f0ed395967cd3830dd481a2db759fda5b3b) or more recent
 - openOutpaint at v0.0.9/commit [0b5b018](https://github.com/zero01101/openOutpaint/commit/0b5b0188e43d447b387124599fca69256e946cd8) or more recent
 - model sd-v-1-5-inpainting.ckpt [3e16efc8](https://huggingface.co/runwayml/stable-diffusion-inpainting/tree/main) (and preferably the [SD1.5 VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse/tree/main) _([VAE installation instructions](https://www.reddit.com/r/StableDiffusion/comments/yao8ps/what_is_everyones_default_model_now/itc7j5w/?context=3)_))
-- SD webUI option `Eta noise seed delta` set to value `31337` - **note this is not a prerequisite of openOutpaint, but merely to get identical results to this example guide's output**
+- SD webUI option `Eta noise seed delta` set to value `31337` - **note this is not a prerequisite of openOutpaint, but merely to get as-close-to-identical results to this example guide's output**
 
 ## Intro
 
@@ -35,7 +39,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 ![001 webui user bat](https://user-images.githubusercontent.com/1649724/206822299-777aef5d-aded-4e03-b89f-a6aef4a66ac1.png)
 
 - Run the newly-saved `webui-user` script file and wait for it to report that webUI is ready.  
-  _(please note: http://0.0.0.0:7860 is a result of the `--listen` COMMANDLINE_ARGS flag which is only necessary if you wish to access webUI from another computer on your LAN. Your instance will report http://127.0.0.1:7860 instead if you do not have that flag enabled.)_
+  _(please note: http://0.0.0.0:7860 is a result of the `--listen` COMMANDLINE_ARGS flag which is only necessary if you wish to access webUI from another computer on your LAN. Your instance will likely report http://127.0.0.1:7860 instead if you do not have that flag enabled.)_
 
 ![002 webui running](https://user-images.githubusercontent.com/1649724/206822305-18806604-4e30-4023-a7f5-ea7e9dcd2f75.png)
 
@@ -93,17 +97,17 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 ![012 big more room](https://user-images.githubusercontent.com/1649724/206822372-a2af9a64-1c29-49ac-84e9-aa237ff1d1c9.png)
 
 
-- Hmm, kind of blurry isn't it? openOutpaint's cursor size isn't tied to the requested render size, meaning you can request a large dream in a small target area, or vice versa, or use it as "intended" and match them - all up to you. Click "N" to cancel the half-resolution dream. Click the **Stable Diffusion settings** panel button if you closed it, set the following options:
+- Hmm, kind of blurry isn't it? openOutpaint's cursor size isn't tied to the requested render size, meaning you can request a large dream in a small target area, or vice versa, or use it as "intended" and match them - all up to you. Click "N" to cancel the quarter-resolution dream. Click the **Stable Diffusion settings** panel button if you closed it previously, and ensure the following options are set as follows:
 
   - Auto txt2img HRfix: enabled
   - Resolution: 1024
-  - Batch Size: (you may need to reduce this value in the even that your VRAM can't handle the quadrupled resolution demands, and you'll receive an error about it if that happens)
+  - Batch Size: (you may need to reduce this value in the event that your VRAM can't handle the quadrupled resolution demands, and you'll receive an error about it if that happens)
 
 ![012b whoops](https://user-images.githubusercontent.com/1649724/206822380-ec012536-7300-413f-aec6-8d28fab7705d.png)
 
 ![012c error handling](https://user-images.githubusercontent.com/1649724/206822388-dc0db7c6-50a1-4a8b-ad83-3d98e2799f8c.png)
 
-  Now click in the same area as the previous step to give our fish some vertical room in the correct resolution.
+  Now click in the same area as the previous step to give our fish some vertical room, but in the correct resolution this time.
 
 ![013 thats better i think](https://user-images.githubusercontent.com/1649724/206822392-e49d4cee-5d2e-4b96-91c9-ba33d6dd9537.png)
 
@@ -113,7 +117,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ![014b sad mask 2](https://user-images.githubusercontent.com/1649724/206822403-96108f1c-8896-4764-8eda-c20b01f84b28.png)
 
-- Now that we've masked away the sad, select the dream tool (keyboard shortcut: [`D`]), scroll the mousewheel down to a cursor size of 512 and set the Stable Diffusion settings resolution to match, and make sure the txt2img HRfix option is disabled. Since the region is masked, you don't need to be precise about where you click on the canvas as long as the entire masked region is within the boundary reticle. _**NOTE: Resultant output images will almost certainly differ just due to human-drawn mask differences.**_
+- Now that we've masked away the sad, select the dream tool (keyboard shortcut: [`D`]), scroll your mousewheel down to a cursor size of 512 and set the Stable Diffusion settings resolution to match, and make sure the txt2img HRfix option is disabled. Since the region is masked, you don't need to be precise about where you click on the canvas as long as the entire masked region is within the boundary reticle. _**NOTE: Resultant output images will certainly differ just due to human-drawn mask differences. Determinism is no longer applicable as human variables and behavior cannot be accurately quantified with current models.**_
 
 ![015 masked image result](https://user-images.githubusercontent.com/1649724/206822412-0bc11d32-2f34-426f-ab3a-55b1c74a8953.png)
 
