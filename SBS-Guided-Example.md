@@ -117,7 +117,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ![015 masked image result](https://user-images.githubusercontent.com/1649724/206822412-0bc11d32-2f34-426f-ab3a-55b1c74a8953.png)
 
-- Hmm, that's really not a lot better. Cancel that by clicking "N", then choose the mask brush tool again and click the "Clear" button at the bottom of the Context Menu, or you can also right-click "paint" over the masked region to erase it. After you've erased the mask, select the img2img tool (keyboard shortcut: [`I`]), crank its _Denoising Strength_ option to `0.95` and click over that sad fish walrus thing.
+- Hmm, that's really not a lot better. Cancel that by clicking "N", then choose the mask brush tool again and click the "Clear" button at the bottom of the Context Menu, or you can also "paint" with a right-click over the masked region to erase it. After you've erased the mask, select the img2img tool (keyboard shortcut: [`I`]), crank its _Denoising Strength_ option to `0.95` and click over that sad fish walrus thing.
 
 ![016 img2img fish](https://user-images.githubusercontent.com/1649724/206822419-f780cbed-21a3-4ec4-8617-493d30807c40.png)
 
