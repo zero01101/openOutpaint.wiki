@@ -19,7 +19,7 @@
 
 ![](./images/manual/maininterface.png)
 
-The primary interface of openOutpaint is the _canvas_ identified by the grey checkerboard pattern, and is interacted with using the _reticle_ (also called _bounding box_ or _cursor_) shown as the white square displaying the Dream tool state and pixel size.
+The primary interface of openOutpaint is the _canvas_ identified by the grey checkerboard pattern, and is interacted with using the _reticle_ (also called _bounding box_ or _cursor_) shown as the white square displaying the current tool state and pixel size.
 
 The dark green background color indicates the end of the canvas and dreamed/stamped images cannot be placed here. You can pan the canvas around by dragging the canvas while holding down the middle mouse button/scrollwheel. You can also zoom in/out of the canvas by holding [`CTRL`] (or [`CMD`] on Mac) and rotating your mouse scrollwheel.
 
