@@ -78,7 +78,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ![006 sd settings](./images/usage/006%20sd%20settings.png)
 
-- Once you've got those set, you can click the **Stable Diffusion settings** button again to minimize those options if desired. Move the mouse cursor somewhere over the checkerboard background and click to start the txt2img process which we will lovingly call "dreaming". You'll be presented with a progress estimations at the top of the dream region, and an **Interrupt** button to rudely halt the dreaming. When the final image appears, a new set of buttons will be presented beneath the dream - click "Y" or press your [`↩`] key to accept the first image for now.
+- Once you've got those set, you can click the **Stable Diffusion settings** button again to minimize those options if desired. Move the mouse cursor somewhere over the checkerboard background and click to start the txt2img process which we will lovingly call "𝒹𝓇𝑒𝒶𝓂𝒾𝓃𝑔". You'll be presented with a progress estimations at the top of the dream region, and an **Interrupt** button to rudely halt the dreaming. When the final image appears, a new set of buttons will be presented beneath the dream - click "Y" or press your [`↩`] key to accept the first image for now.
 
 ![007 finished dream](./images/usage/007%20finished%20dream.png)
 
