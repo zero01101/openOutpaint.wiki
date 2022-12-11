@@ -31,7 +31,9 @@ Select controls feature text-searching if you'd rather just start typing the val
 
 ## Reticle
 
-![](./images/manual/reticleinprogress.png)
+| Rest state                             | In progress                                |
+| -------------------------------------- | ------------------------------------------ |
+| ![](./images/manual/reticleatrest.png) | ![](./images/manual/reticleinprogress.png) |
 
 The reticle will leave behind a trail of marching ants whenever a time-consuming operation is being performed.
 
