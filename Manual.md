@@ -74,7 +74,7 @@ The controls and available keyboard shortcuts are detailed as follows:
 
 ![](./images/manual/prompts.png)
 
-- The _Prompt_ field is where you promopt SD for your desired output. Defaults to `ocean floor scientific expedition, underwater wildlife`
+- The _Prompt_ field is where you prompt SD for your desired output. Defaults to `ocean floor scientific expedition, underwater wildlife`
 
 - The _Negative Prompt_ field is where you enter negative details undesirable in your output. Defaults to `people, person, humans, human, divers, diver, glitch, error, text, watermark, bad quality, blurry`
 
