@@ -130,7 +130,11 @@ Now click in the same area as the previous step to give our fish some vertical r
 
 ![016 img2img fish](./images/usage/016%20img2img%20fish.png)
 
-- Well alright, seems our sad creature has simply been absorbed into the coral, but that's probably for the best anyway. Let's do something with that other fish at the northwest corner. Click the **Prompts** button and change the primary prompt to `an octopus`, then click the img2img tool over the fish, aligning with the northwest corner of the dream collage.
+- Well alright, seems our sad creature has simply been absorbed into the coral, but that's probably for the best anyway.
+
+![016b where did the sad fish go :( ](./images/usage/016b%20where%20did%20the%20sad%20fish%20go.png)
+
+- Let's do something with that other fish at the northwest corner. Click the **Prompts** button and change the primary prompt to `an octopus`, then click the img2img tool over the fish, aligning with the northwest corner of the dream collage.
 
 ![017 pre octopus](./images/usage/017%20pre%20octopus.png)
 
