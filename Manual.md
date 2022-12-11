@@ -262,7 +262,7 @@ Please note that while color brush actions are "historical" and can be undone, i
 
 ![](./images/manual/selecttool.png)
 
-This tool allows you to select arbitrary portion of the output canvas. The selection may be moved, scaled, saved, or deleted as desired.
+This tool allows you to select an arbitrary portion of the output canvas. The selection may be moved, scaled, saved, or deleted as desired.
 
 - Move the selection by simply dragging within the selected region
 - Scale the selection by dragging one of the corner boxes
