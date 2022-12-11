@@ -276,7 +276,7 @@ This tool does not use the common reticle cursor, but instead uses a crosshair.
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement and selection movement/scaling
 - _Keep Aspect Ratio_: if enabled, constrains any scaling of the selection to match the original selection's aspect ratio. If disabled, you can squash and stretch that thing however you'd like to.
-- _Use Clipboard_: will be disabled entirely if unsupported by your browser's privacy/security settings. Allows you to copy selected region to your system clipboard using [`CTRL`]+[`C'].
+- _Use Clipboard_: will be disabled entirely if unsupported by your browser's privacy/security settings. Allows you to copy selected region to your system clipboard using [`CTRL`]+[`C`].
 - _Save_ button: downloads the selected region as a .png to your computer
 - _Resource_ button: adds the selected region as a stampable resource
 
