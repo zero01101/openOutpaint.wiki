@@ -57,6 +57,7 @@ The controls and available keyboard shortcuts are detailed as follows:
 | Y      | Approve the currently displayed image                                                                                      | [`↩`]             |
 | N      | Reject the entire batch of images                                                                                          | [`ESC`]           |
 | R      | Save the currently displayed image as a stampable resource                                                                 |                   |
+| S      | Save a copy of the currently displayed image to your computer                                                              |                   |
 
 ## openOutpaint Window
 
@@ -68,9 +69,9 @@ The controls and available keyboard shortcuts are detailed as follows:
   ![](./images/manual/canvassizewindow.png)
 
 - The _Host_ input is where you may change the value of your A1111 webUI's local address. The indicator on the side will flyout with a connection status if hovered over, and clicking on the status indicator will force a connection status check.
-  | connected | disconnected |
-  | --- | --- |
-  | ![](./images/manual/connectedtohost.png) | ![](./images/manual/disconnectedfromhost.png) |
+  | connected | disconnected | api not enabled |
+  | --- | --- | --- |
+  | ![](./images/manual/connectedtohost.png) | ![](./images/manual/disconnectedfromhost.png) | ![](./images/manual/apinotenabled.png)
 
 ### Prompts
 
@@ -80,7 +81,7 @@ The controls and available keyboard shortcuts are detailed as follows:
 
 - The _Negative Prompt_ field is where you enter negative details undesirable in your output. Defaults to `people, person, humans, human, divers, diver, glitch, error, text, watermark, bad quality, blurry`
 
-- The _Styles_ selector allows you to optionally choose styles defined in `styles.csv` from your A1111 webUI installation. The list of these is updated when openOutpaint is started or refreshed. You can choose multiple styles to be applied by holding [`CTRL`]/[`CMD`] and clicking as many styles as desired, or select "None" to have no prompted styling applied.
+- The _Styles_ selector allows you to optionally choose styles defined in `styles.csv` from your A1111 webUI installation. The list of these is updated when openOutpaint is started or refreshed. You can choose multiple styles to be applied by clicking as many styles as desired, or select "None" to have no prompted styling applied. You can also type in the field to search for a certain style.
 
 ### Stable Diffusion Settings
 
@@ -299,9 +300,9 @@ This tool does not use the common reticle cursor, but instead uses a crosshair a
 ![](./images/manual/stampcontext.png)
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement
-- _Resource Browser_: the current resources available for stamping. Click a resource to select it, click it again to unselect it.
+- _Resource Browser_: the current resources available for stamping. Click a resource to select it, click it again to unselect it. Double-click the title to rename.
   - Hovering the mouse cursor over a resource will display a preview of the image
-  - The _Edit_ icon allows you to rename the resource
+  - The _Download_ icon allows you to save a local copy of the resource
   - The _Trash Can_ icon removes the resources from the browser
 - _Upload Image_: opens a file selection browser and allows you to upload images directly into the Resource Browser. Lots of fun with transparent PNGs.
 
