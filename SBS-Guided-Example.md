@@ -36,7 +36,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ## Step-by-Step
 
-- Clone the openOutpaint repository by simply downloading the current codebase as a .zip file, then extract the contents of that .zip file to a new folder.
+- "Install" the openOutpaint repository either by simply downloading the current codebase as a .zip file, then extract the contents of that .zip file to a new folder, or via `git clone` if you're comfortable with using git directly.
 
 ![000 get zipfile](./images/usage/000%20get%20zipfile.png)
 
