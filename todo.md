@@ -21,7 +21,7 @@
 - [x] import external image and ~~scale/~~ superimpose at will on canvas for in/outpainting
 - [x] ~~scaling of imported arbitrary image before superimposition~~
 - [ ] "numpad" selector for determining how reticle is anchored against actual mouse cursor (currently works like a "5" [center] on the "numpad" paradigm) // is this even useful? sounds more like a solution in search of a problem
-- [ ] ~~discrete size control for mask and target reticle~~, discrete x/y axes for reticle
+- [ ] ~~discrete size control for mask and target reticle, discrete x/y axes for reticle~~
 - [x] ~~floating/togglable menu leftnav bar with categorized/sensibly laid-out options~~
 - [ ] infinite canvas
 - [x] ~~global undo/redo~~

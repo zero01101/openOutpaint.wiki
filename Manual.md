@@ -1,5 +1,7 @@
 # openOutpaint Usage Manual
 
+Current against: v0.0.9.6
+
 ## Nearly universal controls
 
 | Shortcut Key        | Description                                              | Tool Image                                |

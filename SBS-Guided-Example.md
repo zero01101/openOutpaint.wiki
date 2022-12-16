@@ -1,10 +1,10 @@
-# First Run Step-by-Step Guided Example
+# openOutpaint First Run Step-by-Step Guided Example
 
 ## Preface
 
 ### Disclaimers
 
-**EXACTNESS OF IMAGE IS NOT GUARANTEED, PARTICULARLY IF USING XFORMERS** and probably many other options but xformers is infamous for being somewhat nondeterministic
+**EXACTNESS OF IMAGE IS NOT GUARANTEED, PARTICULARLY IF USING XFORMERS** and probably many other options but xformers is infamous for being somewhat nondeterministic. For the purpose of this guide, "close" is far more than good enough.
 
 ### Assumptions
 
@@ -26,7 +26,7 @@ This example also has the following prerequisites:
 
 ## Intro
 
-This example will be a step-by-step walkthrough with specific models, seeds, prompts, and other values used to ensure identical results are able to be achieved. Please don't deviate from the values supplied for anything not listed in the above assumptions section to ensure you receive the same output and essentially make sure all's working as expected.
+This example will be a step-by-step walkthrough with specific models, seeds, prompts, and other values used to ensure nearly identical results are able to be achieved. Please don't deviate from the values supplied for anything not listed in the above assumptions section to ensure you receive the same output and essentially make sure all's working as expected.
 
 This example assumes that A1111 webUI is already installed and operational and that openOutpaint is _not_ installed or downloaded. Feel free to skip any steps related to downloading/extracting openOutpaint if you've already done so.
 
@@ -36,7 +36,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ## Step-by-Step
 
-- "Install" the openOutpaint repository either by simply downloading the current codebase as a .zip file, then extract the contents of that .zip file to a new folder, or via `git clone` if you're comfortable with using git directly.
+- "Install" the openOutpaint repository either by simply downloading the current codebase as a .zip file, then extract the contents of that .zip file to a new folder, or via `git clone` if you're comfortable with using git directly. `git clone` is recommended just for ease of updates via `git pull`, otherwise you'll need to redownload the .zip file and overwrite your openOutpaint directory any time you want to get the latest updates.
 
 ![000 get zipfile](./images/usage/000%20get%20zipfile.png)
 
@@ -70,6 +70,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
   - Sampler: DDIM
   - Seed: 2346
   - Auto txt2img HRfix: disabled
+  - Sync cursor size: enabled
   - Resolution: 512
   - Steps: 30
   - CFG Scale: 7
@@ -78,7 +79,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ![006 sd settings](./images/usage/006%20sd%20settings.png)
 
-- Once you've got those set, you can click the **Stable Diffusion settings** button again to minimize those options if desired. Move the mouse cursor somewhere over the checkerboard background and click to start the txt2img process which we will lovingly call "𝒹𝓇𝑒𝒶𝓂𝒾𝓃𝑔". You'll be presented with a progress estimations at the top of the dream region, and an **Interrupt** button to rudely halt the dreaming. When the final image appears, a new set of buttons will be presented beneath the dream - click "Y" or press your [`↩`] key to accept the first image for now.
+- Once you've got those set, you can click the **Stable Diffusion settings** button again to minimize those options if desired. Move the mouse cursor somewhere over the checkerboard background and click to start the txt2img process which we will lovingly call "𝒹𝓇𝑒𝒶𝓂𝒾𝓃𝑔". You'll be presented with a progress estimations at the top of the dream region, and an **Interrupt** button to rudely halt the dreaming. When the final image appears, a new set of buttons will be presented beneath the dream - click "Y", simply left-click inside the image reticle (it'll turn red), or press your [`↩`] key to accept the first image for now.
 
 ![007 finished dream](./images/usage/007%20finished%20dream.png)
 
@@ -86,7 +87,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ![008 lets outpaint](./images/usage/008%20lets%20outpaint.png)
 
-- Whoops, there's a pretty rough seam there, quite unpleasant. Let's click the "N" button or press your [`ESC`] key to cancel that batch.
+- Whoops, there's a pretty rough seam there, quite unpleasant. Let's click the "N" button, right-click inside the image reticle, or press your [`ESC`] key to cancel that batch.
 
 ![009 bad seam](./images/usage/009%20bad%20seam.png)
 
@@ -98,47 +99,59 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ![011 more room](./images/usage/011%20more%20room.png)
 
-- Now let's give them some vertical space too. Use your mouse scrollwheel or the _Cursor Size_ slider to double the size of the reticle all the way up to 1024 px. Leave the existing dream collage at the southwest corner of the new boundary box.
+- Now let's give them a bit more vertical space too. (If you need more room yourself, hold [`CTRL`] (or [`CMD`] on Mac), hold your scrollwheel button down, and pan the canvas upward or you can also simply scroll the scrollwheel to zoom the canvas.) Have you noticed the center of the reticle is a crosshair? You can left-click and drag any arbitrary dream region you want. Start two rows above the left edge and drag out a 960x256 region.
 
-![012 big more room](./images/usage/012%20big%20more%20room.png)
+![011b even more more room](./images/usage/011b%20even%20more%20room.png)
 
-- Hmm, kind of blurry isn't it? openOutpaint's cursor size isn't tied to the requested render size, meaning you can request a large dream in a small target area, or vice versa, or use it as "intended" and match them - all up to you. Click "N" to cancel the quarter-resolution dream. Click the **Stable Diffusion settings** panel button if you closed it previously, and ensure the following options are set as follows:
+- After releasing the mouse button, move the cursor back inside the region you just drew to indicate you're ready to interact with the region and turn the cursor border red.
 
-  - Auto txt2img HRfix: enabled
-  - Resolution: 1024
-  - Batch Size: (you may need to reduce this value in the event that your VRAM can't handle the quadrupled resolution demands, and you'll receive an error about it if that happens)
+![011c locked and loaded reticle](./images/usage/011c%20locked%20and%20loaded%20reticle.png)
+
+- You can click anywhere else on screen, or right-click in the activated area to cancel the custom region, but for now left-click inside of it and it'll generate a dream just like the square cursor.
+
+![011d rectangle dream](./images/usage/011d%20rectangle%20dream.png)
+
+- Still not enough room for the fish to swim comfortably, though. Use your mouse scrollwheel, the _Resolution_ slider, or the _Cursor Size_ slider to double the size of the reticle all the way up to 1024 px - note that you may need to reduce your _Batch Size_ for this higher output resolution to avoid errors like the following due to the VRAM usage caused by the increased resolution:
 
 ![012b whoops](./images/usage/012b%20whoops.png)
 
 ![012c error handling](./images/usage/012c%20error%20handling.png)
 
-Now click in the same area as the previous step to give our fish some vertical room, but in the correct resolution this time.
+- You may also observe the estimated completion time increasing steadily, while the percentage stays at 1%. This might possibly be alleviated by simply opening a new tab, if your browser makes use of 3D acceleration. In this scenario, you may observe something similar to the following usage profile between 3D processing cores, CUDA, and VRAM usage:
 
-![013 thats better i think](./images/usage/013%20thats%20better%20i%20think.png)
+![012d 3d spike](./images/usage/012d%203d%20spike.png)
 
-- Certainly better coherence and visual clarity, but the sad guy in the middle is a little depressing. Let's fix him. Click the **Mask Brush** tool (keyboard shortcut: [`M`]) in the floating toolbar on the right-hand side of the screen, and let's paint out the sad like it never existed. You can click the "Preview" button in the Context Menu on the left-hand main options to see the mask without transparency if desired.
+- Regardless, leave the existing dream collage at the southwest corner of the new boundary box.
+
+![012 big more room](./images/usage/012%20big%20more%20room.png)
+
+- Alright, well, hm. Feels like too much coral, really.
+
+![012a not very good](./images/usage/012a%20not%20very%20good.png)
+
+- Open your _Prompts_ section in the main window and add the word `coral` to the beginning of the negative prompts. Fun fact: the big blue button to the right of the prompts is a history panel, saving your previous entries.
+
+![012e prompt change](./images/usage/012e%20prompt%20change.png)
+
+- Click the **Mask Brush** tool (keyboard shortcut: [`M`]) in the floating toolbar on the right-hand side of the screen, and paint over the coral as best as possible. You can use the scrollwheel to change the size of your brush, as well as click the "Preview" button in the Context Menu on the left-hand main options to see the mask without transparency if desired. **_NOTE: Resultant output images will certainly differ just due to human-drawn mask differences. Determinism is no longer applicable as human variables and behavior cannot be accurately quantified with current models._**
 
 ![014a sad mask 1](./images/usage/014a%20sad%20mask%201.png)
 
 ![014b sad mask 2](./images/usage/014b%20sad%20mask%202.png)
 
-- Now that we've masked away the sad, select the dream tool (keyboard shortcut: [`D`]), scroll your mousewheel down to a cursor size of 512 and set the Stable Diffusion settings resolution to match, and make sure the txt2img HRfix option is disabled. Since the region is masked, you don't need to be precise about where you click on the canvas as long as the entire masked region is within the boundary reticle. _**NOTE: Resultant output images will certainly differ just due to human-drawn mask differences. Determinism is no longer applicable as human variables and behavior cannot be accurately quantified with current models.**_
+- Now select the dream tool (keyboard shortcut: [`D`]) and drag a rectangle over your masked region.
 
-![015 masked image result](./images/usage/015%20masked%20image%20result.png)
+![015 masked image](./images/usage/015%20masked%20image.png)
 
-- Hmm, that's really not a lot better. Cancel that by clicking "N", then choose the mask brush tool again and click the "Clear" button at the bottom of the Context Menu, or you can also "paint" with a right-click over the masked region to erase it. After you've erased the mask, select the img2img tool (keyboard shortcut: [`I`]), crank its _Denoising Strength_ option to `0.95` and click over that sad fish walrus thing.
+- Well, we somewhat solved the coral problem.
 
-![016 img2img fish](./images/usage/016%20img2img%20fish.png)
+![015a masked image result](./images/usage/015a%20masked%20image%20result.png)
 
-- Well alright, seems our sad creature has simply been absorbed into the coral, but that's probably for the best anyway.
+- Let's try something else. Click the **Prompts** button and change the primary prompt to `an octopus`, select the img2img tool (keyboard shortcut: [`I`]), then drag the tool over the resultant fish.
 
-![016b where did the sad fish go :( ](./images/usage/016b%20where%20did%20the%20sad%20fish%20go.png)
+![016 pre imgtoimg fish](./images/usage/016%20pre%20imgtoimg%20fish.png)
 
-- Let's do something with that other fish at the northwest corner. Click the **Prompts** button and change the primary prompt to `an octopus`, then click the img2img tool over the fish, aligning with the northwest corner of the dream collage.
-
-![017 pre octopus](./images/usage/017%20pre%20octopus.png)
-
-- Now we have an octopus.
+- Now we supposedly have an octopus.
 
 ![018 now we have an octopus](./images/usage/018%20now%20we%20have%20an%20octopus.png)
 
@@ -146,11 +159,11 @@ Now click in the same area as the previous step to give our fish some vertical r
 
 ![019 interrogate tool](./images/usage/019%20interrogate%20tool.png)
 
-- Now I can't say I understand how deterministic CLIP is for given visual inputs and I'm pretty sure I've set some various options I've forgotten about so you may have different results, but I was informed that the octopus looks like the following:
+- Now I can't say I understand how deterministic CLIP is for given visual inputs and I'm pretty sure I've set some various options I've forgotten about so you may have different results, but I was informed that the octopus looks like the following: `an octopus is laying on the ground with its eyes open and it's head above the water's surface, lovecraftian, physically based rendering, rendered in maya, an illustration of, a photorealistic painting, a 3D render, photorealism`
 
 ![020 interrogate results](./images/usage/020%20interrogate%20results.png)
 
-- As long as you received some kind of result, simply click OK to replace your prompt just for fun. Select the img2img tool again and click the northeast corner of your dream collage. Click the Y button immediately without a second's thought when it completes.
+- As long as you received some kind of result, simply click OK to replace your prompt just for fun. Select the img2img tool again and click the southeast corner of your dream collage. Click the Y button immediately without a second's thought when it completes.
 
 ![021 interrogate dream](./images/usage/021%20interrogate%20dream.png)
 
@@ -162,11 +175,11 @@ Now click in the same area as the previous step to give our fish some vertical r
 
 ![023 history palette](./images/usage/023%20history%20palette.png)
 
-- Let's try to forget the tragedy of the sad fish walrus thing. Click the "Add Layer" button in the floating **Layers Palette**, likely in the bottom-right of your window. Select the color brush tool (keyboard shortcut: [`C`]) and draw a barrel in the southeast corner of the dream collage. Let out your inner art major. Change paint colors with the large button on the bottom of the Context Menu, or use the eyedropper tool to select a color already on the canvas.
+- Let's try to forget the tragedy of the horrors we've now unleashed. Click the "Add Layer" button in the floating _Layers Palette_, likely in the bottom-right of your window. Select the color brush tool (keyboard shortcut: [`C`]) and draw a barrel in the southeast corner of the dream collage. Let out your inner art major. Change paint colors with the large button on the bottom of the Context Menu, or use the eyedropper tool to select a color already on the canvas.
 
 ![024 barrel](./images/usage/024%20barrel.png)
 
-- Change your prompt to `a barrel`, select the img2img tool, **disable the _Invert Mask_ option**, and click over the "barrel". _**NOTE: Resultant output images will guaranteed differ from this point forward unless you drew PRECISELY the same barrel as I did.**_
+- Change your prompt to `a barrel`, select the img2img tool, **disable the _Invert Mask_ option**, and click over the "barrel". **_NOTE: As earlier, resultant output images will guaranteed differ from this point forward unless you drew PRECISELY the same barrel as I did._**
 
 ![025 img2img barrel options](./images/usage/025%20img2img%20barrel%20options.png)
 
@@ -176,8 +189,10 @@ Now click in the same area as the previous step to give our fish some vertical r
 
 ![027 too many barrels](./images/usage/027%20too%20many%20barrels.png)
 
-You can also scale stamped resources or selections using the handles arbitrarily.
+- You can also scale stamped resources or selections using the handles arbitrarily, and even "reveal" and modify things on "lower" layers.
 
 ![028 random scaling](./images/usage/028%20random%20scaling.png)
 
 At this point, you should have a decent understanding of the basic functionality of openOutpaint and how to use its main features - have fun and play around with all the options and tools! You can always reset back to factory state using the "Reset to defaults" button in the **Debug Info** menu if something goes particularly out of control.
+
+_last updated 2022-12-15_
