@@ -6,7 +6,7 @@ Current against: v0.0.10 + errata
 
 ### Errata
 
-- "Keep Masked" was renamed to "Keep Unmasked" in tool context menus, minor visual difference from images in guide
+- Current "Keep Unmasked" appears as "Keep Masked" in context menu images - minor visual difference from images in guide, no affect to results
 
 ### Disclaimers
 
