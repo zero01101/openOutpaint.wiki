@@ -25,7 +25,7 @@ The primary interface of openOutpaint is the _canvas_ identified by the grey che
 
 The dark green background color indicates the end of the canvas and dreamed/stamped images cannot be placed here.
 
-"Camera controls" are accessed by holding the [`CTRL`] (or [`CMD`] on Mac) key and the mouse scrollwheel. Scrolling the wheel will zoom in and out of the canvas, where clicking the wheel button in and dragging will pan the canvas.
+"Camera controls" are accessed by holding the [`CTRL`] (or [`CMD`] on Mac) key and the mouse scrollwheel. Scrolling the wheel will zoom into and out of the canvas, and holding the wheel button in and dragging will pan the canvas.
 
 The individual floating tool windows are discussed in greater detail below. All floating tool windows can be dragged and positioned wherever you'd like.
 
