@@ -1,8 +1,12 @@
 # openOutpaint First Run Step-by-Step Guided Example
 
-Current against: v0.0.10
+Current against: v0.0.10 + errata
 
 ## Preface
+
+### Errata
+
+- "Keep Masked" was renamed to "Keep Unmasked" in tool context menus, minor visual difference from images in guide
 
 ### Disclaimers
 
