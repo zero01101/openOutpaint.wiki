@@ -1,8 +1,12 @@
 # openOutpaint First Run Step-by-Step Guided Example
 
+Current against: v0.0.10
+
 ## Preface
 
 ### Disclaimers
+
+If this guide isn't updated to reflect the most recent version of openOutpaint, no functionality has changed nor breaking changes have been introduced and the guide should still be applicable.
 
 **EXACTNESS OF IMAGE IS NOT GUARANTEED, PARTICULARLY IF USING XFORMERS** and probably many other options but xformers is infamous for being somewhat nondeterministic. For the purpose of this guide, "close" is far more than good enough.
 
