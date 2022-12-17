@@ -54,9 +54,9 @@ The controls and available shortcuts are detailed as follows:
 
 | Button | Description                                                                                                                | Keyboard Shortcut | Mouse Shortcut     |
 | ------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------ |
-| <      | Previous Image                                                                                                             | [`←`]             | (scrollwheel down) |
+| <      | Previous Image/Decrement Image Index                                                                                       | [`←`]             | (scrollwheel down) |
 | X/Y    | Displays which image in batch you're currently viewing. Click this button to return to image 0 (unchanged or empty space). |                   |                    |
-| >      | Next Image                                                                                                                 | [`→`]             | (scrollwheel up)   |
+| >      | Next Image/Increment Image Index                                                                                           | [`→`]             | (scrollwheel up)   |
 | +      | Request an additional batch of images                                                                                      | [`+`]             | (middle click)     |
 | Y      | Approve the currently displayed image                                                                                      | [`↩`]             | (left click)       |
 | N      | Reject the entire batch of images                                                                                          | [`ESC`]           | (right click)      |
