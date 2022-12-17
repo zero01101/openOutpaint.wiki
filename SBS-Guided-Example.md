@@ -202,5 +202,3 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 ![028 random scaling](./images/usage/028%20random%20scaling.png)
 
 At this point, you should have a decent understanding of the basic functionality of openOutpaint and how to use its main features - have fun and play around with all the options and tools! You can always reset back to factory state using the "Reset to defaults" button in the **Debug Info** menu if something goes particularly out of control.
-
-_last updated 2022-12-15_
