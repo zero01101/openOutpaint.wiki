@@ -225,7 +225,7 @@ This tool will generate white marching ants while an operation is in progress.
 
 Just like the Dream tool, you can queue as many instances as you'd like, and draw arbitrary reticle rectangle regions.
 
-_PROTIP: try leaving your prompt completely empty, enable "Invert Mask", and use img2img over an existing dream section to get "variations" of the existing content_
+_[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt completely empty, enable "Invert Mask", and use img2img over an existing dream section to get "variations" of the existing content_
 
 **Img2Img Context Menu**
 
