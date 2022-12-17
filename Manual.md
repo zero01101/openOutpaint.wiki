@@ -316,7 +316,7 @@ This tool allows you to stamp resources which can be imported from arbitrary ima
 
 A selected image can be unselected either by clicking it again in the resource browser, or simply right-clicking on the canvas.
 
-Resources are preserved between sessions in browser localstorage.
+Resources are preserved between sessions in browser [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) storage.
 
 This tool does not use the common reticle cursor, but instead uses a crosshair and stamp preview.
 
