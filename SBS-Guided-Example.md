@@ -117,7 +117,7 @@ Screenshots were taken using Firefox on Windows, so your browser may appear diff
 
 ![012c error handling](./images/usage/012c%20error%20handling.png)
 
-- You may also observe the estimated completion time increasing steadily, while the percentage stays at 1%. This might possibly be alleviated by simply opening a new tab, if your browser makes use of 3D acceleration. In this scenario, you may observe something similar to the following usage profile between 3D processing cores, CUDA, and VRAM usage:
+- You may also observe the estimated completion time increasing steadily, while the percentage stays at 1%. This might possibly be alleviated by simply opening a new tab, if your browser makes use of 3D acceleration. In this scenario, check for something similar to the following usage profile between 3D processing cores, CUDA, and VRAM usage:
 
 ![012d 3d spike](./images/usage/012d%203d%20spike.png)
 

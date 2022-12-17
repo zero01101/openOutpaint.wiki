@@ -27,9 +27,9 @@ The dark green background color indicates the end of the canvas and dreamed/stam
 
 "Camera controls" are accessed by holding the [`CTRL`] (or [`CMD`] on Mac) key and the mouse scrollwheel. Scrolling the wheel will zoom in and out of the canvas, where clicking the wheel button in and dragging will pan the canvas.
 
-The individual floating tool windows are discussed in greater detail below. All floating tool windows may be dragged and positioned wherever you'd like.
+The individual floating tool windows are discussed in greater detail below. All floating tool windows can be dragged and positioned wherever you'd like.
 
-Slider controls may be single-clicked to turn them into a text input field if you'd rather enter a precise value manually.
+Slider controls can be single-clicked to turn them into a text input field if you'd rather enter a precise value manually.
 
 Select controls feature text-searching if you'd rather just start typing the value you know you'd like.
 
@@ -73,7 +73,7 @@ The controls and available shortcuts are detailed as follows:
 - Clicking the _Gear Icon_ on the title bar will open a new window where you can set a preferred resolution (and eventually other meta-settings) which will be applied upon refreshing the page. Defaults to `2048x2048`  
   ![](./images/manual/canvassizewindow.png)
 
-- The _Host_ input is where you may change the value of your A1111 webUI's local address. The indicator on the side will flyout with a connection status if hovered over, and clicking on the status indicator will force a connection status check.
+- The _Host_ input is where you can change the value of your A1111 webUI's local address. The indicator on the side will flyout with a connection status if hovered over, and clicking on the status indicator will force a connection status check.
   | connected | disconnected | api not enabled |
   | --- | --- | --- |
   | ![](./images/manual/connectedtohost.png) | ![](./images/manual/disconnectedfromhost.png) | ![](./images/manual/apinotenabled.png)
@@ -223,7 +223,7 @@ Note that including "empty" space within an img2img reticle target will result i
 
 This tool will generate white marching ants while an operation is in progress.
 
-Just like the Dream tool, you may queue as many instances as you'd like, and draw arbitrary reticle rectangle regions.
+Just like the Dream tool, you can queue as many instances as you'd like, and draw arbitrary reticle rectangle regions.
 
 _PROTIP: try leaving your prompt completely empty, enable "Invert Mask", and use img2img over an existing dream section to get "variations" of the existing content_
 
@@ -290,7 +290,7 @@ Please note that while color brush actions are "historical" and can be undone, i
 
 ![](./images/manual/selecttool.png)
 
-This tool allows you to select an arbitrary portion of the output canvas. The selection may be moved, scaled, saved, or deleted as desired.
+This tool allows you to select an arbitrary portion of the output canvas. The selection can be moved, scaled, saved, or deleted as desired.
 
 - Move the selection by simply dragging within the selected region
 - Scale the selection by dragging one of the corner boxes
