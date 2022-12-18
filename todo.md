@@ -23,7 +23,7 @@
 - [ ] "numpad" selector for determining how reticle is anchored against actual mouse cursor (currently works like a "5" [center] on the "numpad" paradigm) // is this even useful? sounds more like a solution in search of a problem
 - [ ] ~~discrete size control for mask and target reticle, discrete x/y axes for reticle~~
 - [x] ~~floating/togglable menu leftnav bar with categorized/sensibly laid-out options~~
-- [ ] infinite canvas
+- [x] ~~[infinite canvas](https://github.com/zero01101/openOutpaint/pull/108)~~
 - [x] ~~global undo/redo~~
 - [x] ~~inpainting sketch tools~~
 - [ ] split out JS to separation-of-concerns individual files (oh no)
