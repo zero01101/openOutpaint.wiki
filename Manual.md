@@ -21,7 +21,7 @@ Current against: v0.0.12.1
 
 ## Requirements
 
-As we rely on AUTOMATIC1111 webUI for all Stable Diffusion operations, openOutpaint carries largely identical requirements to A1111 webUI. An RTX-series GPU is strongly recommended. You will also need an Stable Diffusion model specifically aware of inpainting. [RunwayML's 1.5 inpainting model](https://huggingface.co/runwayml/stable-diffusion-inpainting) and [StabilityAI's 2.0 inpainting model](https://huggingface.co/stabilityai/stable-diffusion-2-inpainting/tree/main) are _strongly_ recommended.
+As we rely on AUTOMATIC1111 webUI for all Stable Diffusion operations, openOutpaint carries largely identical requirements to A1111 webUI. An RTX-series GPU is recommended. You will also need a Stable Diffusion model specifically aware of inpainting. [RunwayML's 1.5 inpainting model](https://huggingface.co/runwayml/stable-diffusion-inpainting) and [StabilityAI's 2.0 inpainting model](https://huggingface.co/stabilityai/stable-diffusion-2-inpainting/tree/main) are _strongly_ recommended.
 
 ### webUI Launch Script / COMMANDLINE_ARGS
 
