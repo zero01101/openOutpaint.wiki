@@ -102,9 +102,14 @@ The controls and available shortcuts are detailed as follows:
   ![](./images/manual/canvassizewindow.png)
 
 - The _Host_ input is where you can change the value of your A1111 webUI's local address. The indicator on the side will flyout with a connection status if hovered over, and clicking on the status indicator will force a connection status check.
-  | connected | disconnected | api not enabled |
-  | --- | --- | --- |
-  | ![](./images/manual/connectedtohost.png) | ![](./images/manual/disconnectedfromhost.png) | ![](./images/manual/apinotenabled.png)
+  | connected | disconnected | API not enabled | CORS issue |
+  | --- | --- | --- | --- |
+  | ![](./images/manual/connectedtohost.png) | ![](./images/manual/disconnectedfromhost.png) | ![](./images/manual/apinotenabled.png) | ![](./images/manual/corsissue.png) |
+
+  - If using openOutpaint as a webUI extension, modifying the host field will be disabled by default, and automatically set with the address used to access webUI:  
+     ![](./images/manual/extensiondisabledhost.png)
+  - You can double-click the disabled field to force-enable editing, and will be prompted to confirm:  
+    ![](./images/manual/extensionhostoverride.png)
 
 ### Prompts
 
