@@ -17,8 +17,6 @@ Current against: v0.0.12.1
 | [`CTRL`]+[`Y`]      | Redo last action (same as History Palette "redo" button)                                           | ![](./images/manual/redobutton.png)       |
 | {mouse scrollwheel} | Changes the size of the cursor reticle/mask brush - text changes to "brush size" for brushed tools | ![](./images/manual/cursorsizeslider.png) |
 
-(substitute [`CMD`] for [`CTRL`] if using macOS)
-
 ## Requirements
 
 As we rely on AUTOMATIC1111 webUI for all Stable Diffusion operations, openOutpaint carries largely identical requirements to A1111 webUI. An RTX-series GPU is recommended. You will also need a Stable Diffusion model specifically aware of inpainting. [RunwayML's 1.5 inpainting model](https://huggingface.co/runwayml/stable-diffusion-inpainting) and [StabilityAI's 2.0 inpainting model](https://huggingface.co/stabilityai/stable-diffusion-2-inpainting/tree/main) are _strongly_ recommended.
@@ -53,7 +51,7 @@ The primary interface of openOutpaint is the _canvas_ identified by the grey che
 
 The dark green background color indicates the end of the canvas and dreamed/stamped images cannot be placed here.
 
-"Camera controls" are accessed by holding the [`CTRL`] (or [`CMD`] on Mac) key and the mouse scrollwheel. Scrolling the wheel will zoom into and out of the canvas, and holding the wheel button in and dragging will pan the canvas.
+"Camera controls" are accessed by holding the [`CTRL`] key and the mouse scrollwheel (or equivalent touchpad gesture). Scrolling the wheel will zoom into and out of the canvas, and holding the wheel button in and dragging will pan the canvas. You can also use [`CTRL`]+left-click to drag the canvas if you don't have a physical scrollwheel.
 
 The individual floating tool windows are discussed in greater detail below. All floating tool windows can be dragged and positioned wherever you'd like.
 
