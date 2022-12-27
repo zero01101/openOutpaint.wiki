@@ -106,7 +106,7 @@ The controls and available shortcuts are detailed as follows:
   | --- | --- | --- | --- |
   | ![](./images/manual/connectedtohost.png) | ![](./images/manual/disconnectedfromhost.png) | ![](./images/manual/apinotenabled.png) | ![](./images/manual/corsissue.png) |
 
-  - If using openOutpaint as a webUI extension, modifying the host field will be disabled by default, and automatically set with the address used to access webUI:  
+  - If using openOutpaint as a webUI extension, modifying the host field will be disabled by default, and the value will be automatically set with the address used to access webUI:  
      ![](./images/manual/extensiondisabledhost.png)
   - You can double-click the disabled field to force-enable editing, and will be prompted to confirm:  
     ![](./images/manual/extensionhostoverride.png)
