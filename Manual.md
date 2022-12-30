@@ -59,6 +59,12 @@ Slider controls can be single-clicked to turn them into a text input field if yo
 
 Select controls feature text-searching if you'd rather just start typing the value you know you'd like.
 
+## Expandable Canvas
+
+![](./images/manual/expando.gif)
+
+If you find yourself running out of room on your canvas, you can easily expand it effectively infinitely with the "arrow" buttons found on each border of the canvas and the dark green background. Clicking the arrow will request confirmation and input for how many pixels you'd like to expand the canvas. Canvas expansion is _not_ an undoable action.
+
 ## Reticle
 
 | Rest state (synced/congruent)          | Rest state (undersize/sharpen)                        | Rest state (oversize/blur)                            | In progress                                |
