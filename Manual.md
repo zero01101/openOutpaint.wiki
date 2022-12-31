@@ -67,9 +67,9 @@ If you find yourself running out of room on your canvas, you can easily expand i
 
 ## Reticle
 
-| Rest state (synced/congruent)          | Rest state (undersize/sharpen)                        | Rest state (oversize/blur)                            | In progress                                | Unfocused/Settings Menu in use            |
-| -------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ----------------------------------------- |
-| ![](./images/manual/reticleatrest.png) | ![](./images/manual/reticleatrestmismatchedsmall.png) | ![](./images/manual/reticleatrestmismatchedlarge.png) | ![](./images/manual/reticleinprogress.png) | ![](./images/manual/reticleunfocused.png) |
+| Rest state (synced)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Rest state (undersize/sharpen)                        | Rest state (oversize/blur)&nbsp;&nbsp;&nbsp;&nbsp;    | In progress/marching ants&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Unfocused/Settings Menu in use            |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------- |
+| ![](./images/manual/reticleatrest.png)                                                | ![](./images/manual/reticleatrestmismatchedsmall.png) | ![](./images/manual/reticleatrestmismatchedlarge.png) | ![](./images/manual/reticleinprogress.png)              | ![](./images/manual/reticleunfocused.png) |
 
 The reticle will turn a shade of soft blue when "unfocused" and you're interacting with a setting or option, for example changing your prompt. You can simply click on the canvas to "refocus" the reticle which will return it to a white color.
 
