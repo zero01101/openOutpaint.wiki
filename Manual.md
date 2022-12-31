@@ -259,6 +259,8 @@ You can also drag an arbitrary reticle to create a custom region dream. You may 
 
 This tool allows for img2img functionality against existing dreams.
 
+By default, the _invert mask_ option is enabled the first time you select this tool. With this option enabled, you can use the img2img tool without having applied any mask to the image being modified and simply click on top of existing dreams to mutate them. If this option is disabled, img2img will only apply against masked content.
+
 Note that including "empty" (transparent) space within an img2img reticle target will result in flat black. Generally, the Img2Img tool is **not** recommended for outpainting use.
 
 This tool will generate white marching ants while an operation is in progress.
