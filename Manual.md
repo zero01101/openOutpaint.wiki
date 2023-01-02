@@ -113,7 +113,7 @@ The controls and available shortcuts are detailed as follows:
 - _Canvas Size_ defaults to `2048x2048`
 - _Max Steps_ defaults to `70`
 - _CFG minmax_ defaults to min `1`, max `30`
-  - You can set a negative value in the min field, but it breaks the slider. I don't know if this is a bug or just "well don't do that".
+  - You can set a negative value in the min field, but it breaks the slider. You can still manually type in a value, however. I don't know if that's a bug or just "well don't do that".
 
 ---
 
