@@ -281,7 +281,7 @@ You can also drag an arbitrary reticle to create a custom region dream. You may 
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
 - _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Overmask Px_: Possibly better described as "edge feathering", programmatically adds x pixels of semi-random mask blotching over image boundary edges to attempt to increase coherence and camouflage seams - please see [this discussion](https://github.com/zero01101/openOutpaint/discussions/27) for further information.
-- _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output
+- _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output. See [here](https://github.com/zero01101/openOutpaint/discussions/139) and [here](https://github.com/zero01101/openOutpaint/pull/140) for context and discussion.
 
 ### Img2Img
 
@@ -315,7 +315,7 @@ _[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt comple
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
 - _Border Mask Gradient_: applies a soft gradient to the border mask if applied
 - _Keep Border Size_: if set greater than 0, this prevents the content of the image _X_ pixels away from the image edge from being modified.
-- _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output
+- _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output. See [here](https://github.com/zero01101/openOutpaint/discussions/139) and [here](https://github.com/zero01101/openOutpaint/pull/140) for context and discussion.
 
 ### Mask Brush
 
