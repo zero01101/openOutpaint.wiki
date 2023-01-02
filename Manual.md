@@ -110,9 +110,9 @@ The controls and available shortcuts are detailed as follows:
 
 ![](./images/manual/settingswindow.png)
 
-- _Canvas Size_ defaults to `2048x2048`
-- _Max Steps_ defaults to `70`
-- _CFG minmax_ defaults to min `1`, max `30`
+- _Canvas Size_: sets the size of the paintable canvas in pixels; defaults to `2048x2048`
+- _Max Steps_: sets the maximum value of the SD settings "steps" slider; defaults to `70`
+- _CFG minmax_: sets the minimum and maximum of classifier-free guidance scaling range. Defaults to min `1`, max `30`
   - You can set a negative value in the min field, but it breaks the slider. You can still manually type in a value, however. I don't know if that's a bug or just "well don't do that".
 
 ---
