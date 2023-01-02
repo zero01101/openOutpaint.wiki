@@ -8,6 +8,8 @@
 
 - [@jasonmhead](https://github.com/jasonmhead) - [the most minimal launch script](https://github.com/zero01101/openOutpaint/pull/1)
 
+- [@ribawaja](https://github.com/ribawaja) - [eager generation](https://github.com/zero01101/openOutpaint/pull/140/)
+
 - my sister-in-law annette for giving the step-by-step one hell of a once-over and giving me a ton of valuable feedback from the perspective of someone who had literally never heard of stable diffusion until i shoved my software in front of her and demanded HERE READ THIS AND FOLLOW THE DIRECTIONS EXACTLY AS THEY SAY of her
 
 my sincerest thanks to these wonderful, generous, intelligent, attractive, fresh-scented individuals <3
