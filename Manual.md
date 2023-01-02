@@ -104,8 +104,12 @@ The controls and available shortcuts are detailed as follows:
 
 ### Main
 
-- Clicking the _Gear Icon_ on the title bar will open a new window where you can set a preferred resolution (and eventually other meta-settings) which will be applied upon refreshing the page. Defaults to `2048x2048`  
-  ![](./images/manual/canvassizewindow.png)
+- Clicking the _Gear Icon_ on the title bar will open a new window where you can set a preferred resolution, maximum steps value, and minimum/maximum CFG values (and maybe even eventually other meta-settings) which will be applied upon refreshing the page.
+
+  - _Canvas Size_ defaults to `2048x2048`
+  - _Max Steps_ defaults to `70`
+  - _CFG minmax_ defaults to min `-1`, max `30`  
+    ![](./images/manual/settingswindow.png)
 
 - The _Host_ input is where you can change the value of your A1111 webUI's local address. The indicator on the side will flyout with a connection status if hovered over, and clicking on the status indicator will force a connection status check.
   | connected | disconnected | API not enabled | CORS issue |
