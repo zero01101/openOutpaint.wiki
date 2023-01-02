@@ -145,7 +145,7 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
 - The _Seed_ input allows you to set the seed value or leave it randomized. Defaults to `-1`
 
-- The _Auto txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface, and set the firstpass width/height values to half of the reticle's respective dimensions or HRfix lock px value, detailed below. Intended primarily for resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+- The _Auto txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface, and set the firstpass width/height values to half of the reticle's respective dimensions, or the specified HRfix lock px value, further detailed below. Intended primarily for resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
 
 - The _HRfix Lock Px._ slider allows you to specify a maximum pixel value for the HRfix option. Steps by 256x values, but can be manually set to any integer value up to 768. If set to 0, no maximum clamping will be applied to the firstpass values sent to webUI. Example:
 
