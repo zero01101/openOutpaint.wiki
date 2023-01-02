@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.12.1
+Current against: v0.0.12.2
 
 ## Nearly universal controls
 
@@ -139,13 +139,30 @@ The controls and available shortcuts are detailed as follows:
 
 Most of the following fields are common to Stable Diffusion inherently and some understanding of how they operate is assumed.
 
-- The _Model_ selector allows you to choose a SD model/checkpoint. The list of these is updated when openOutpaint is started or refreshed.
+- The _Model_ selector allows you to choose a SD model/checkpoint. The list of these is updated when openOutpaint is started or refreshed. The model will be highlighted in green if "inpainting" is detected in the file name, or red if not. This is genuinely how A1111 webUI determines inpainting models too. [Yes](https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/311354c0bb8930ea939d6aa6b3edd50c69301320/modules/sd_hijack_inpainting.py#L322-L325), [seriously](http://www.hrwiki.org/wiki/Seriously).
 
 - The _Sampler_ selector allows you to choose your preferred SD sampler. The list of these is updated when openOutpaint is started or refreshed.
 
 - The _Seed_ input allows you to set the seed value or leave it randomized. Defaults to `-1`
 
-- The _Auto txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface, and set the firstpass height/width values to half of the reticle's size. For example, if your reticle is 768x768, the firstpass width/height would be set to 384. This option is really only intended for reticle sizes above 512, but feel free to play with it on smaller values if you'd like to. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+- The _Auto txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface, and set the firstpass width/height values to half of the reticle's respective dimensions or HRfix lock px value, detailed below. Intended primarily for resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+
+- The _HRfix Lock Px._ slider allows you to specify a maximum pixel value for the HRfix option. Steps by 256x values, but can be manually set to any integer value up to 768. If set to 0, no maximum clamping will be applied to the firstpass values sent to webUI. Example:
+
+  | Dream Resolution (x/y) | HRfix Lock Px Value | Resultant Firstpass Values |
+  | ---------------------- | ------------------- | -------------------------- |
+  | 960x448                | [anything]          | 480x224                    |
+  | 1408x448               | 0 or 768            | 702x224                    |
+  | 1408x448               | 256                 | 256x224                    |
+  | 1408x448               | 512                 | 512x224                    |
+  | 1600x1088              | 0                   | 800x544                    |
+  | 1600x1088              | 256                 | 256x256                    |
+  | 1600x1088              | 512                 | 512x512                    |
+  | 1600x1088              | 768                 | 768x544                    |
+  | 640x1024               | 0, 512, or 768      | 320x512                    |
+  | 640x1024               | 256                 | 256x256                    |
+
+- The _Restore Faces_ option applies face restoration based on the parameters set in A1111 webUI if enabled.
 
 - The _Sync cursor size_ option enforces parity between the Resolution slider in the Stable Diffusion settings and the Cursor Size sliders on the Dream and Img2Img tools when enabled. If disabled, the mouse scrollwheel will only affect the cursor size; Stable Diffusion's render settings become decoupled, allowing you to request a higher-resolution render in a small region as a sort of "alternative full-res inpainting" for example. If you've got incongruent reticle and render resolutions, the resolution indicators inside the reticle will display a smaller value for the mismatched render resolution, and color the reticle resolution green (if smaller than render resolution, resulting in a sharper output) or red (if larger, resulting in blurrier output) as shown [above](#reticle). See [here](https://github.com/zero01101/openOutpaint/pull/64#issuecomment-1336159914) for further information and demonstration of decoupled resoultion and reticle size. Defaults to `enabled`
 
@@ -283,6 +300,7 @@ _[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt comple
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
 - _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Inpaint Full Resolution_: enables or disables A1111 full resolution inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-at-full-resolution) for further details.
+- _Inpaint Type_: selects between available inpainting fill options; `original` is _strongly_ recommended for inpainting use
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
 - _Border Mask Gradient_: applies a soft gradient to the border mask if applied
 - _Keep Border Size_: if set greater than 0, this prevents the content of the image _X_ pixels away from the image edge from being modified.
