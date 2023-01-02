@@ -4,7 +4,7 @@
 
 - [ ] lots and lots of readme updates (ongoing)
 - [ ] completely redo the step-by-step with all of annette's very good suggestions because yeah it's awful
-- [ ] KEEP THE MANUAL UP TO DATE (ongoing, sorry :( )
+- [ ] KEEP THE MANUAL UP TO DATE (ongoing, sorry 😞)
 - [ ] comment basically everything that isn't self documenting (ongoing)
 - [ ] CHORE: refactor all the duplicated JS code (ongoing, guaranteed to get worse before it gets better)
 - [x] move overmask px control to base context menu
