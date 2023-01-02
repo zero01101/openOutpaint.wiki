@@ -161,7 +161,10 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
   | Dream Resolution (x/y) | HRfix Lock Px Value | Resultant Firstpass Values |
   | ---------------------- | ------------------- | -------------------------- |
-  | 960x448                | [anything]          | 480x224                    |
+  | 960x448                | 0, 512, or 768      | 480x224                    |
+  | 960x448                | 256                 | 256x224                    |
+  | 640x1024               | 0, 512, or 768      | 320x512                    |
+  | 640x1024               | 256                 | 256x256                    |
   | 1408x448               | 0 or 768            | 702x224                    |
   | 1408x448               | 256                 | 256x224                    |
   | 1408x448               | 512                 | 512x224                    |
@@ -169,8 +172,6 @@ Most of the following fields are common to Stable Diffusion inherently and some 
   | 1600x1088              | 256                 | 256x256                    |
   | 1600x1088              | 512                 | 512x512                    |
   | 1600x1088              | 768                 | 768x544                    |
-  | 640x1024               | 0, 512, or 768      | 320x512                    |
-  | 640x1024               | 256                 | 256x256                    |
 
 - The _Restore Faces_ option applies face restoration based on the parameters set in A1111 webUI if enabled.
 
