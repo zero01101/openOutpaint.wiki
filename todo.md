@@ -15,7 +15,7 @@
 - [x] ability to blank/new canvas without making the user refresh the page because that's pretty janky
 - [x] ~~add error handling for async/XHR POST in case of, yknow, errors~~
 - [x] image erase region in case you decide later that you're not too happy with earlier results (technically i guess you could just mask over the entire region you dislike but that's... bad)
-- [ ] controls for the rest of API-available options (e.g. ~~hires fix~~, inpaint fill modes, etc)
+- [ ] controls for the rest of API-available options (e.g. ~~hires fix~~, ~~inpaint fill modes~~, etc) //...what else is left? 🤔 
 - [x] ~~save user-set option values to browser localstorage to persist your preferred, uh, preferences~~
 - [x] render progress spinner/bar
 - [x] ~~make render progress bar prettier~~
