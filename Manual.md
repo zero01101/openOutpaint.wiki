@@ -117,7 +117,7 @@ The controls and available shortcuts are detailed as follows:
 - _CFG minmax_: sets the minimum and maximum of classifier-free guidance scaling range. Defaults to min `1`, max `30`
   - You can set a negative value in the min field, but it breaks the slider. You can still manually type in a value, however. I don't know if that's a bug or just "well don't do that".
 - _Lie to HRfix_: since openOutpaint expects an image that fills the reticle, and HRfix now expects an initial resolution and an upscaling factor, this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor. Defaults to `enabled`
-  - For example, a 1024x1024 reticle with HRfix scale factor set to 2 will send the API a request for a 512x512 image, upscaled 2x. openOutpaint will then receive an image of 1024x1024 in response.
+  - For example, a 1024x1024 reticle with HRfix scale factor set to 2 will send the API a request for a 512x512 image, upscaled 2x. openOutpaint will then receive an image of 1024x1024 in response. An upscaling factor of 1x will obviously have no affect.
 
 ---
 
@@ -159,7 +159,7 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
 - The _Seed_ input allows you to set the seed value or leave it randomized. Defaults to `-1`
 
-- The _Apply txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface. This will simply ask Stable Diffusion to upscale the image by the value set in HRfix Scale, unless the _Lie to HRfix_ settings option is enabled - this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor. Intended primarily for generating in resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+- The _Apply txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface. This will simply ask Stable Diffusion to upscale the image by the value set in HRfix Scale, unless the _Lie to HRfix_ settings option is enabled - this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor - [see above](#gear). Intended primarily for generating in resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
 
 - The _HRfix Scale_ slider sets the upscaling factor for the dream, or the _division_ factor for the requested resolution from Stable Diffusion if _Lie to HRfix_ is enabled, so the output resolution matches the size of the reticle. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
