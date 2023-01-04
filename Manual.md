@@ -119,7 +119,7 @@ The controls and available shortcuts are detailed as follows:
 - _Lie to HRfix_: since openOutpaint expects an image that fills the reticle, and HRfix now expects an initial resolution and an upscaling factor, this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor. Defaults to `enabled`
   - For example, a 1024x1024 reticle with HRfix scale factor set to 2 will send the API a request for a 512x512 image, upscaled 2x. openOutpaint will then receive an image of 1024x1024 in response.
   - A 512x512 reticle with the HRfix scale factor mistakenly left on 4 will send the API a request for a 128x128 image, upscaled 4x. This will almost undoubtedly look horrible.
-  - An upscaling factor of 1x will obviously have no affect at all.
+  - An upscaling factor of 1x will will result in no change to the resolution, but it does... something to the image, and it's generally unpleasant.
 
 ---
 
