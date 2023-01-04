@@ -165,6 +165,17 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
 - The _HRfix Scale_ slider sets the upscaling factor for the dream, or the _division_ factor for the requested resolution from Stable Diffusion if _Lie to HRfix_ is enabled, so the output resolution matches the size of the reticle. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
+- The _HRfix Autoscale_ slider will try to set the most precise upscaling factor for your image, enforced between 1.0 and 4.0, while respecting the specified pixel size in the slider. Disable by setting to 0. Range between 0-1024, steps every 256, but will accept any manually entered integer.
+
+  - Example: with HRfix Autoscale Lock Px set to 512, and reticle of 1472x640
+    - 1472 / 512 = 2.875
+    - 640 / 512 = 1.25
+    - 2.875 > 1.25
+    - HRfix Scale automatically set to 2.9
+    - 1472 / 2.875 = 512
+    - 640 / 2.875 = 222.609
+    - openOutpaint sets requested resolution to 512x222 (math.floor)
+
 - The _Choose HRfix Upscaler_ allows you to select your desired upscaler to use with HRfix. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
   - NOTE: as of 2023-01-03, the Latent and Latent (nearest) upscalers [crash when used with an inpainting model](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6281)
