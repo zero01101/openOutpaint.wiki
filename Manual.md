@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.12.3
+Current against: v0.0.12.5
 
 ## Nearly universal controls
 
@@ -59,6 +59,8 @@ Slider controls can be single-clicked to turn them into a text input field if yo
 
 Select controls feature text-searching if you'd rather just start typing the value you know you'd like.
 
+Buttons in the context menus operate like toggle switches or checkboxes. Icons are generally white if disabled, or purple if enabled, except for the invert mask button.
+
 ## Expandable Canvas
 
 ![](./images/manual/expando.gif)
@@ -114,6 +116,8 @@ The controls and available shortcuts are detailed as follows:
 - _Max Steps_: sets the maximum value of the SD settings "steps" slider; defaults to `70`
 - _CFG minmax_: sets the minimum and maximum of classifier-free guidance scaling range. Defaults to min `1`, max `30`
   - You can set a negative value in the min field, but it breaks the slider. You can still manually type in a value, however. I don't know if that's a bug or just "well don't do that".
+- _Lie to HRfix_: since openOutpaint expects an image that fills the reticle, and HRfix now expects an initial resolution and an upscaling factor, this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor. Defaults to `enabled`
+  - For example, a 1024x1024 reticle with HRfix scale factor set to 2 will send the API a request for a 512x512 image, upscaled 2x. openOutpaint will then receive an image of 1024x1024 in response.
 
 ---
 
@@ -155,23 +159,15 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
 - The _Seed_ input allows you to set the seed value or leave it randomized. Defaults to `-1`
 
-- The _Auto txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface, and set the firstpass width/height values to half of the reticle's respective dimensions, or the specified HRfix lock px value, further detailed below. Intended primarily for resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+- The _Apply txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface. This will simply ask Stable Diffusion to upscale the image by the value set in HRfix Scale, unless the _Lie to HRfix_ settings option is enabled - this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor. Intended primarily for generating in resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
 
-- The _HRfix Lock Px._ slider allows you to specify a maximum pixel value for the HRfix option. Steps by 256x values, but can be manually set to any integer value up to 768. If set to 0, no maximum clamping will be applied to the firstpass values sent to webUI. Example:
+- The _HRfix Scale_ slider sets the upscaling factor for the dream, or the _division_ factor for the requested resolution from Stable Diffusion if _Lie to HRfix_ is enabled, so the output resolution matches the size of the reticle. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
-  | Dream Resolution (x/y) | HRfix Lock Px Value | Resultant Firstpass Values |
-  | ---------------------- | ------------------- | -------------------------- |
-  | 960x448                | 0, 512, or 768      | 480x224                    |
-  | 960x448                | 256                 | 256x224                    |
-  | 640x1024               | 0, 512, or 768      | 320x512                    |
-  | 640x1024               | 256                 | 256x256                    |
-  | 1408x448               | 0 or 768            | 702x224                    |
-  | 1408x448               | 256                 | 256x224                    |
-  | 1408x448               | 512                 | 512x224                    |
-  | 1600x1088              | 0                   | 800x544                    |
-  | 1600x1088              | 256                 | 256x256                    |
-  | 1600x1088              | 512                 | 512x512                    |
-  | 1600x1088              | 768                 | 768x544                    |
+- The _Choose HRfix Upscaler_ allows you to select your desired upscaler to use with HRfix. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
+
+  - NOTE: as of 2023-01-03, the Latent and Latent (nearest) upscalers [crash when used with an inpainting model](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6281)
+
+- The _HR Denoising_ slider allows you to set the denoising strength applied to the HRfix upscaler. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
 - The _Restore Faces_ option applies face restoration based on the parameters set in A1111 webUI if enabled.
 
@@ -213,11 +209,22 @@ You can see the values of your mouse position and the different values used for 
 
 - The _Reset to Defaults_ button will remove all locally-stored values and reset openOutpaint to a "factory default" state, and will run like it's the first time you've ever opened the page upon refresh.
 
+- The _Toggle Debug_ button may not be visible by default depending on the branch you're using or state of the project. This button shows some centering targets and exports image and mask pairs for debug purposes.
+
 - The version number and link simply take you to the [openOutpaint Github repo](https://github.com/zero01101/openOutpaint).
 
 ### Context Menu
 
 The contents of this section change dependent on the tool being used. Each tool will have a context menu detail section relevant to its use.
+
+Common toggle buttons found in context menus:
+
+|          | Snap to Grid                              | Invert Mask                                 | Preserve Brushed Masks                                | Keep Unmasked                                 |
+| -------- | ----------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
+| enabled  | ![](./images/manual/gridsnapenabled.png)  | ![](./images/manual/invertmaskenabled.png)  | ![](./images/manual/preservebrushedmasksenabled.png)  | ![](./images/manual/keepunmaskedenabled.png)  |
+| disabled | ![](./images/manual/gridsnapdisabled.png) | ![](./images/manual/invertmaskdisabled.png) | ![](./images/manual/preservebrushedmasksdisabled.png) | ![](./images/manual/keepunmaskeddisabled.png) |
+
+You can also hover your mouse over the buttons for a tooltip.
 
 ## History Palette
 
@@ -278,9 +285,13 @@ You can also drag an arbitrary reticle to create a custom region dream. You may 
 - _Cursor Size_: adjusts the openOutpaint reticle size (and Stable Diffusion resolution _if Sync cursor size_ is enabled).
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
 - _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details.
+- _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Keep Unmasked_: mainly useful for unsynced resolution/cursor size scenarios with cursor sizes much larger than the render resolution, to increase inference knowledge of surrounding area - however, this brought the side effect of lowering the resolution of the entire targeted region, as Stable Diffusion was, in essence, working with an image downscaled to the resolution slider value, regardless of the cursor size. This option employs replacement of unmasked pixels with the original resolution content after dream completion. See [here](https://github.com/zero01101/openOutpaint/issues/99) for more context and information.
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
-- _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
+- _Outpaint Type_: allows you to set the img2img type applied to outpainting, separately from the type applied to inpainting. "Original" is strongly suggested to be avoided for outpainting. Example using default openOutpaint prompts, DDIM, 30 steps, seed 2346, runwayML inpainting 1.5, CFG 7, outpainting vertically for 192px:
+  | initial image | fill | original | latent noise | latent nothing |
+  | --- | --- | --- | --- | --- |
+  | ![](./images/manual/outpainttestfish.png) | ![](./images/manual/outpaintfill.png) | ![](./images/manual/outpaintoriginal.png) | ![](./images/manual/outpaintlatentnoise.png) | ![](./images/manual/outpaintlatentnothing.png) |
 - _Overmask Px_: Possibly better described as "edge feathering", programmatically adds x pixels of semi-random mask blotching over image boundary edges to attempt to increase coherence and camouflage seams - please see [this discussion](https://github.com/zero01101/openOutpaint/discussions/27) for further information.
 - _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output. See [here](https://github.com/zero01101/openOutpaint/discussions/139) and [here](https://github.com/zero01101/openOutpaint/pull/140) for context and discussion.
 
@@ -306,15 +317,24 @@ _[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt comple
 
 - _Cursor Size_: adjusts the openOutpaint reticle size
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
-- _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details.
+- _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details. Defaults to `enabled` upon first launch of the tool to allow use without manual masking.
   - **_If you are using img2img over a color brush sketch with "affect mask" enabled, disable this option._**
+- _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Keep Unmasked_: mainly useful for unsynced resolution/cursor size scenarios with cursor sizes much larger than the render resolution, to increase inference knowledge of surrounding area - however, this brought the side effect of lowering the resolution of the entire targeted region, as Stable Diffusion was, in essence, working with an image downscaled to the resolution slider value, regardless of the cursor size. This option employs replacement of unmasked pixels with the original resolution content after dream completion. See [here](https://github.com/zero01101/openOutpaint/issues/99) for more context and information.
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
-- _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
-- _Inpaint Full Resolution_: enables or disables A1111 full resolution inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-at-full-resolution) for further details.
-- _Inpaint Type_: selects between available inpainting fill options; `original` is _strongly_ recommended for inpainting use
+- _Inpaint Type_: allows you to set the img2img type applied to inpainting. "Original" is suggested for inpainting. Example using default openOutpaint prompts, DDIM, 30 steps, seed 9865, runwayML inpainting 1.5, CFG 7, denoising .7, border mask gradient enabled, keep border size 64:
+  | initial image and mask | fill | original | latent noise | latent nothing |
+  | --- | --- | --- | --- | --- |
+  | ![](./images/manual/inpainttestfish.png) | ![](./images/manual/inpaintfill.png) | ![](./images/manual/inpaintoriginal.png) | ![](./images/manual/inpaintlatentnoise.png) | ![](./images/manual/inpaintlatentnothing.png) |
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
+- _Inpaint Full Resolution_: enables or disables A1111 full resolution inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-at-full-resolution) for further details.
+  | enabled | disabled |
+  | --- | --- |
+  | ![](./images/manual/inpaintfullresolutionenabled.png) | ![](./images/manual/inpaintfullresolutiondisabled.png)
 - _Border Mask Gradient_: applies a soft gradient to the border mask if applied
+  | enabled | disabled |
+  | --- | --- |
+  | ![](./images/manual/bordermaskgradientenabled.png) | ![](./images/manual/bordermaskgradientdisabled.png)
 - _Keep Border Size_: if set greater than 0, this prevents the content of the image _X_ pixels away from the image edge from being modified.
 - _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output. See [here](https://github.com/zero01101/openOutpaint/discussions/139) and [here](https://github.com/zero01101/openOutpaint/pull/140) for context and discussion.
 
@@ -357,6 +377,9 @@ Please note that while color brush actions are "historical" and can be undone, i
 ![](./images/manual/colorbrushcontext.png)
 
 - _Affect Mask_: this option enables or disables the automatic generation of brushed mask to match the sketch. Unless you're legitimately an mspaint deity, you'll almost certainly want to leave this option turned on.
+  | enabled | disabled |
+  | --- | --- |
+  | ![](./images/manual/affectmaskenabled.png) | ![](./images/manual/affectmaskdisabled.png)
 - _Brush Size_: adjusts the size of the brush blob, can also be controlled using mousewheel scrolling
 - _Brush Opacity_: adjusts the opacity of the painted brushstrokes, which can affect resultant output
 - _Brush Blur_: adjusts the edge blurring of the painted brushstrokes, which can affect resultant output
@@ -383,7 +406,13 @@ This tool does not use the common reticle cursor, but instead uses a crosshair.
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement and selection movement/scaling
 - _Keep Aspect Ratio_: if enabled, constrains any scaling of the selection to match the original selection's aspect ratio. If disabled, you can squash and stretch that thing however you'd like to.
+  | enabled | disabled |
+  | --- | --- |
+  | ![](./images/manual/keepaspectratioenabled.png) | ![](./images/manual/keepaspectratiodisabled.png)
 - _Use Clipboard_: will be disabled entirely if unsupported by your browser's privacy/security settings. Allows you to copy selected region to your system clipboard using [`CTRL`]+[`C`], or paste image data onto the canvas using [`CTRL`]+[`V`].
+  | enabled | disabled |
+  | --- | --- |
+  | ![](./images/manual/useclipboardenabled.png) | ![](./images/manual/useclipboarddisabled.png)
 - _Peek Opacity_: allows you to see an onion-skinned transparency of a selection made on a lower layer.
   ![](./images/manual/peek.gif)
 - _Save Sel._ button: downloads the defined region of the selected layer as a .png to your computer
