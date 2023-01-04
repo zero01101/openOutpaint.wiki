@@ -69,7 +69,7 @@ If you find yourself running out of room on your canvas, you can easily expand i
 
 ## Reticle
 
-| Rest state (synced/congruent)          | Rest state (undersize/sharpen)                        | Rest state (oversize/blur)                            | In progress                                | Unfocused/Settings Menu in use            |
+| Rest state (synced/congruent)          | Rest state (undersize/sharpen)                        | Rest state (oversize/blur)                            | Operation in progress                      | Unfocused/Settings Menu in use            |
 | -------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ----------------------------------------- |
 | ![](./images/manual/reticleatrest.png) | ![](./images/manual/reticleatrestmismatchedsmall.png) | ![](./images/manual/reticleatrestmismatchedlarge.png) | ![](./images/manual/reticleinprogress.png) | ![](./images/manual/reticleunfocused.png) |
 
