@@ -10,6 +10,8 @@
 
 - [@ribawaja](https://github.com/ribawaja) - [eager generation](https://github.com/zero01101/openOutpaint/pull/140/)
 
+- [@vladmandic](https://github.com/vladmandic) - [improved logic for page-leaving alert](https://github.com/zero01101/openOutpaint/pull/152), [buffed install process for extension](https://github.com/zero01101/openOutpaint-webUI-extension/pull/19)
+
 - my sister-in-law annette for giving the step-by-step one hell of a once-over and giving me a ton of valuable feedback from the perspective of someone who had literally never heard of stable diffusion until i shoved my software in front of her and demanded HERE READ THIS AND FOLLOW THE DIRECTIONS EXACTLY AS THEY SAY of her
 
 my sincerest thanks to these wonderful, generous, intelligent, attractive, fresh-scented individuals <3
