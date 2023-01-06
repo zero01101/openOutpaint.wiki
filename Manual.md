@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.12.6
+Current against: v0.0.12.5
 
 ## Nearly universal controls
 
