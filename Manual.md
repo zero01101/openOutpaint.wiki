@@ -167,7 +167,7 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
 HRfix has a few caveats when being used with openOutpaint or even with inpainting models in general, including but not limited to the following:
 
-- latent scalers don't work at all with inpainting models, and return unusably glitchy output with "portrait" non-square aspect ratios
+- [latent scalers don't work at all with inpainting models](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6281), and return unusably glitchy output with "portrait" non-square aspect ratios
 - non-square output aspect ratios don't work at all with inpainting models and simply crash with a torch runtime error regarding tensor dimension size mismatches.
 - openOutpaint can't exactly do bonkers things like firstpass 256x1024, resize to 1280x640 and probably never will
 - versions of webUI prior to [ef27a18](https://github.com/AUTOMATIC1111/stable-diffusion-webui/commit/ef27a18b6b7cb1a8eebdc9b2e88d25baf2c2414d) use an entirely different implementation and openOutpaint will fallback to a reduced functionality set (simply provide half the reticle's width/height as firstpass dimensions) to allow for some compatibility with outdated installations of webUI.
