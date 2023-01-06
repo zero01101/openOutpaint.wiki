@@ -246,6 +246,8 @@ You can see the values of your mouse position and the different values used for 
 
 - The version number and link simply take you to the [openOutpaint Github repo](https://github.com/zero01101/openOutpaint).
 
+- The _User Manual_ link takes you to this document.
+
 ### Context Menu
 
 The contents of this section change dependent on the tool being used. Each tool will have a context menu detail section relevant to its use.
