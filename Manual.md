@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.12.5
+Current against: v0.0.12.6
 
 ## Nearly universal controls
 
@@ -108,7 +108,7 @@ The controls and available shortcuts are detailed as follows:
 
 #### Gear
 
-- Clicking the _Gear Icon_ on the title bar will open a new window where you can set a preferred resolution, maximum steps value, and minimum/maximum CFG values (and maybe even eventually other meta-settings) which will be applied upon refreshing the page.
+- Clicking the _Gear Icon_ on the title bar will open a new window where you can set a preferred resolution, maximum steps value, and minimum/maximum CFG values which will be applied upon refreshing the page. You can also toggle _Lie to HRfix_ which does not require a refresh.
 
 ![](./images/manual/settingswindow.png)
 
@@ -161,24 +161,44 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
 - The _Seed_ input allows you to set the seed value or leave it randomized. Defaults to `-1`
 
-- The _Apply txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface. This will simply ask Stable Diffusion to upscale the image by the value set in HRfix Scale, unless the _Lie to HRfix_ settings option is enabled - this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor - [see above](#gear). Intended primarily for generating in resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+---
+
+#### HRfix
+
+HRfix has a few caveats when being used with openOutpaint or even with inpainting models in general, including but not limited to the following:
+
+- latent scalers don't work at all with inpainting models, and return unusably glitchy output with "portrait" non-square aspect ratios
+- non-square output aspect ratios don't work at all with inpainting models and simply crash with a torch runtime error regarding tensor dimension size mismatches.
+- openOutpaint can't exactly do bonkers things like firstpass 256x1024, resize to 1280x640 and probably never will
+- versions of webUI prior to [ef27a18](https://github.com/AUTOMATIC1111/stable-diffusion-webui/commit/ef27a18b6b7cb1a8eebdc9b2e88d25baf2c2414d) use an entirely different implementation and openOutpaint will fallback to a reduced functionality set (simply provide half the reticle's width/height as firstpass dimensions) to allow for some compatibility with outdated installations of webUI.
+
+With that in mind, if you're trying to do something particularly complex requiring HRfix, it's probably going to be best served within the webUI txt2img interface directly as there's no in/outpainting involved in the first place, and then using the "send to openOutpaint" button to continue with the output from there (if using the extension). If you're going to make use of the HRfix functions within openOutpaint, you may wish to swap to a non-inpainting model temporarily. Using the API's `override-settings` to specify a firstpass model is being considered for convenience, but has led to unexpected behavior due to it swapping back to the previous model _before_ upscaling.
+
+- The _Apply txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface. This will simply ask Stable Diffusion to upscale the image by the value set in HRfix Scale, unless the [_Lie to HRfix_ settings option is enabled](#gear) - this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor - [see above](#gear). Intended primarily for generating in resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+
+- The _Square Firstpass Aspect_ enforces the firstpass size is a square aspect ratio and uses the larger of the width or height as the value. Very useful with _HRfix Autoscale Lock Px._ This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
 - The _HRfix Scale_ slider sets the upscaling factor for the dream, or the _division_ factor for the requested resolution from Stable Diffusion if _Lie to HRfix_ is enabled, so the output resolution matches the size of the reticle. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
-- The _HRfix Autoscale_ slider will try to set the most precise upscaling factor for your image, enforced between 1.0 and 4.0, while respecting the specified pixel size in the slider. Disable by setting to 0. Range between 0-1024, steps every 256, but will accept any manually entered integer. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
+- The _HRfix Autoscale Lock Px._ slider will try to set the most precise upscaling factor for your image, enforced between 1.0 and 4.0, while respecting the specified pixel size in the slider. Disable by setting to 0. Range between 0-1024, steps every 256, but will accept any manually entered integer. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
-  - Example: with HRfix Autoscale Lock Px set to 512, and reticle of 1472x640
+  - Example: with _Lie to HRfix_ enabled, _HRfix Autoscale Lock Px._ set to 512, and reticle size of 1472x640
+
     - 1472 / 512 = 2.875
     - 640 / 512 = 1.25
     - 2.875 > 1.25
-    - HRfix Scale automatically set to 2.9
+    - HRfix Scale automatically set to 2.9 (slider value rounds)
     - 1472 / 2.875 = 512
     - 640 / 2.875 = 222.609
-    - openOutpaint sets requested resolution to 512x222 (math.floor)
+    - openOutpaint sets requested firstpass resolution to 512x222 (math.floor)
+
+    We genuinely, strongly recommend lying to HRfix. It won't mind.
 
 - The _Choose HRfix Upscaler_ allows you to select your desired upscaler to use with HRfix. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
-  - NOTE: as of 2023-01-03, the Latent and Latent (nearest) upscalers [crash when used with an inpainting model](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6281)
+  - NOTE: as of 2023-01-03, the Latent upscalers [crash when used with an inpainting model](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6281)
+
+---
 
 - The _HR Denoising_ slider allows you to set the denoising strength applied to the HRfix upscaler. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
