@@ -88,17 +88,18 @@ Some of these controls have shortcuts - mouse shortcuts will only function while
 
 The controls and available shortcuts are detailed as follows:
 
-| Button | Description                                                                                                                | Keyboard Shortcut | Mouse Shortcut     |
-| ------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------ |
-| <      | Previous Image/Decrement Image Index                                                                                       | [`←`]             | (scrollwheel down) |
-| X/Y    | Displays which image in batch you're currently viewing. Click this button to return to image 0 (unchanged or empty space). |                   |                    |
-| >      | Next Image/Increment Image Index                                                                                           | [`→`]             | (scrollwheel up)   |
-| +      | Request an additional batch of images                                                                                      | [`+`]             | (middle click)     |
-| Y      | Approve the currently displayed image                                                                                      | [`↩`]             | (left click)       |
-| N      | Reject the entire batch of images                                                                                          | [`ESC`]           | (right click)      |
-| R      | Save the currently displayed image as a stampable resource                                                                 |                   |                    |
-| S      | Save a copy of the currently displayed image (within the marching ants boundary box) to your computer                      |                   |                    |
-| U      | Use the currently displayed image's seed for future dreams (hover over the button to view the seed)                        |                   |                    |
+| Button | Description                                                                                                                | Keyboard Shortcut | Mouse Shortcut |
+| ------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------- | -------------- |
+| <      | Previous Image/Decrement Image Index                                                                                       | [`←`]             | (scroll down)  |
+| X/Y    | Displays which image in batch you're currently viewing. Click this button to return to image 0 (unchanged or empty space). |                   |                |
+| >      | Next Image/Increment Image Index                                                                                           | [`→`]             | (scroll up)    |
+| +      | Request an additional batch of images                                                                                      | [`+`]             | (middle click) |
+| -      | Remove the currently displayed image from the batch                                                                        | [`-`]             | (right click)  |
+| Y      | Approve the currently displayed image                                                                                      | [`↩`]             | (left click)   |
+| N      | Reject the entire batch of images                                                                                          | [`ESC`]           |                |
+| R      | Save the currently displayed image as a stampable resource                                                                 |                   |                |
+| S      | Save a copy of the currently displayed image (within the marching ants boundary box) to your computer                      |                   |                |
+| U      | Use the currently displayed image's seed for future dreams (hover over the button to view the seed)                        |                   |                |
 
 ## openOutpaint Window
 
