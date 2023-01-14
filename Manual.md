@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.12.5
+Current against: v0.0.13
 
 ## Nearly universal controls
 
@@ -428,10 +428,14 @@ Please note that while color brush actions are "historical" and can be undone, i
 
 This tool allows you to select an arbitrary portion of the output canvas. The selection can be moved, scaled, saved, or deleted as desired.
 
+You can rotate (circular handle, center of top edge) or scale (square handles, image corners) selections by clicking and dragging the appropriate handles. Hold shift to snap on 45-degree angles while rotating.
+
+![](./images/manual/rotateandscalehandles.png)
+
 - Move the selection by simply dragging within the selected region
 - Scale the selection by dragging one of the corner boxes
 - Delete the selection with the [`DEL`] key
-- Respects and interacts with layer selections
+- Respects and interacts with layer selections  
   ![](./images/manual/layerselect.gif)
 
 This tool does not use the common reticle cursor, but instead uses a crosshair.
@@ -457,11 +461,11 @@ This tool does not use the common reticle cursor, but instead uses a crosshair.
 - _Vis. to Res._ button: adds the defined region of all visible layers as a stampable resource
 
 For instance, given the following image content and layer structure with "sea 1" selected:
-![](./images/manual/selvsvis01.png)
+  ![](./images/manual/selvsvis01.png)
 
-| Save Sel/Resource                   | Save Vis./Vis. to Res.              |
-| ----------------------------------- | ----------------------------------- |
-| ![](./images/manual/selvsvis02.png) | ![](./images/manual/selvsvis03.png) |
+  | Save Sel/Resource                   | Save Vis./Vis. to Res.              |
+  | ----------------------------------- | ----------------------------------- |
+  | ![](./images/manual/selvsvis02.png) | ![](./images/manual/selvsvis03.png) |
 
 ### Stamp
 
@@ -470,6 +474,14 @@ For instance, given the following image content and layer structure with "sea 1"
 This tool allows you to stamp resources which can be imported from arbitrary images already on your computer, selections made by the Marquee Select tool, or individual dreams presented in a prior batch. You can simply drag an image file over the resource browser or use the _Upload Image_ button to add images from your computer.
 
 A selected image can be unselected either by clicking it again in the resource browser, or simply right-clicking on the canvas.
+
+You can rotate the resource before stamping by holding down left click and moving your mouse. Hold shift to snap on 45-degree angles.
+
+![](./images/manual/rotatestamp.gif)
+
+You can also scale the resource before stamping by using the scrollwheel (or equivalent touchpad gesture), or by using the _Scale_ slider.
+
+![](./images/manual/scalestamp.gif)
 
 Resources are preserved between sessions in browser [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) storage.
 
@@ -480,6 +492,7 @@ This tool does not use the common reticle cursor, but instead uses a crosshair a
 ![](./images/manual/stampcontext.png)
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement
+- _Scale_ slider: adjusts the size of the stamped resource, from 0.01x to 10x. Affected by scrollwheel/gesture.
 - _Resource Browser_: the current resources available for stamping. Click a resource to select it, click it again to unselect it. Double-click the title to rename.
   - Hovering the mouse cursor over a resource will display a preview of the image
   - The _Download_ icon allows you to save a local copy of the resource
