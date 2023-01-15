@@ -429,7 +429,7 @@ Please note that while color brush actions are "historical" and can be undone, i
 
 This tool allows you to select an arbitrary portion of the output canvas. The selection can be moved, scaled, saved, or deleted as desired.
 
-You can rotate (circular handle, center of top edge) or scale (square handles, image corners) selections by clicking and dragging the appropriate handles. Hold shift to snap on 45-degree angles while rotating, or for finer scaling values.
+You can rotate (circular handle, center of top edge) or scale (square handles, image corners) selections by clicking and dragging the appropriate handles. Hold shift to snap on 45-degree angles while rotating.
 
 ![](./images/manual/rotateandscalehandles.png)
 
