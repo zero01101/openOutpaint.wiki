@@ -157,7 +157,7 @@ The controls and available shortcuts are detailed as follows:
 Most of the following fields are common to Stable Diffusion inherently and some understanding of how they operate is assumed.
 
 - The _Model_ selector allows you to choose a SD model/checkpoint. The list of these is updated when openOutpaint is started or refreshed. The model will be highlighted in green if "inpainting" is detected in the file name, or red if not. This is genuinely how A1111 webUI determines inpainting models too. [Not](https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/311354c0bb8930ea939d6aa6b3edd50c69301320/modules/sd_hijack_inpainting.py#L322-L325) [kidding](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpainting-model), [seriously](http://www.hrwiki.org/wiki/Seriously).
-  - The _Refresh Models_ button to the right of the selector will request an updated list of models from A1111 webUI in the event that they've changed; i.e. you've just made a new checkpoint merge.
+  - The _Refresh Models_ button to the right of the selector will request an updated list of models from A1111 webUI in the event that they've changed; e.g. you've just made a new checkpoint merge.
 
 - The _Sampler_ selector allows you to choose your preferred SD sampler. The list of these is updated when openOutpaint is started or refreshed.
 
