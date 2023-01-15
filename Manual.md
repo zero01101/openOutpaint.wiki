@@ -156,7 +156,8 @@ The controls and available shortcuts are detailed as follows:
 
 Most of the following fields are common to Stable Diffusion inherently and some understanding of how they operate is assumed.
 
-- The _Model_ selector allows you to choose a SD model/checkpoint. The list of these is updated when openOutpaint is started or refreshed. The model will be highlighted in green if "inpainting" is detected in the file name, or red if not. This is genuinely how A1111 webUI determines inpainting models too. [Yes](https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/311354c0bb8930ea939d6aa6b3edd50c69301320/modules/sd_hijack_inpainting.py#L322-L325), [seriously](http://www.hrwiki.org/wiki/Seriously).
+- The _Model_ selector allows you to choose a SD model/checkpoint. The list of these is updated when openOutpaint is started or refreshed. The model will be highlighted in green if "inpainting" is detected in the file name, or red if not. This is genuinely how A1111 webUI determines inpainting models too. [Not](https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/311354c0bb8930ea939d6aa6b3edd50c69301320/modules/sd_hijack_inpainting.py#L322-L325) [kidding](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpainting-model), [seriously](http://www.hrwiki.org/wiki/Seriously).
+  - The _Refresh Models_ button to the right of the selector will request an updated list of models from A1111 webUI in the event that they've changed; i.e. you've just made a new checkpoint merge.
 
 - The _Sampler_ selector allows you to choose your preferred SD sampler. The list of these is updated when openOutpaint is started or refreshed.
 
@@ -175,7 +176,7 @@ HRfix has a few caveats when being used with openOutpaint or even with inpaintin
 
 With that in mind, if you're trying to do something particularly complex requiring HRfix, it's probably going to be best served within the webUI txt2img interface directly as there's no in/outpainting involved in the first place, and then using the "send to openOutpaint" button to continue with the output from there (if using the extension). If you're going to make use of the HRfix functions within openOutpaint, you may wish to swap to a non-inpainting model temporarily. Using the API's `override-settings` to specify a firstpass model is being considered for convenience, but has led to unexpected behavior due to it swapping back to the previous model _before_ upscaling.
 
-- The _Apply txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface. This will simply ask Stable Diffusion to upscale the image by the value set in HRfix Scale, unless the [_Lie to HRfix_ settings option is enabled](#gear) - this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor - [see above](#gear). Intended primarily for generating in resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
+- The _Apply txt2img HRfix_ option will enable the `Hires. Fix` option exposed in A1111's txt2img interface. This will simply ask Stable Diffusion to upscale the image by the value set in HRfix Scale, unless the [_Lie to HRfix_ settings option is enabled](#gear) - this option _divides_ the bounding box resolution by the value set in Stable Diffusion settings -> HRfix Scale, and sends that new divided value to the API as the "desired resolution", along with the scale factor. Intended primarily for generating in resolutions greater than what the currently in-use model was trained on. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#highres-fix) for more info.
 
 - The _Square Firstpass Aspect_ enforces the firstpass size is a square aspect ratio and uses the larger of the width or height as the value. Very useful with _HRfix Autoscale Lock Px._ This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
@@ -363,7 +364,7 @@ _[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt comple
   | --- | --- | --- | --- | --- |
   | ![](./images/manual/inpainttestfish.png) | ![](./images/manual/inpaintfill.png) | ![](./images/manual/inpaintoriginal.png) | ![](./images/manual/inpaintlatentnoise.png) | ![](./images/manual/inpaintlatentnothing.png) |
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
-- _Inpaint Full Resolution_: enables or disables A1111 full resolution inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-at-full-resolution) for further details.
+- _Inpaint Full Resolution_: enables or disables A1111 ~~full resolution~~ "only masked area" inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-area) for further details.
   | enabled | disabled |
   | --- | --- |
   | ![](./images/manual/inpaintfullresolutionenabled.png) | ![](./images/manual/inpaintfullresolutiondisabled.png)
