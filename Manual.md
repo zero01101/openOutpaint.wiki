@@ -429,7 +429,7 @@ Please note that while color brush actions are "historical" and can be undone, i
 
 This tool allows you to select an arbitrary portion of the output canvas. The selection can be moved, scaled, saved, or deleted as desired.
 
-You can rotate (circular handle, center of top edge) or scale (square handles, image corners) selections by clicking and dragging the appropriate handles. Hold shift to snap on 45-degree angles while rotating.
+You can rotate (circular handle, center of top edge) or scale (square handles, image corners) selections by clicking and dragging the appropriate handles. Hold shift to snap on 45-degree angles while rotating, or for finer scaling values.
 
 ![](./images/manual/rotateandscalehandles.png)
 
@@ -480,7 +480,7 @@ You can rotate the resource before stamping by holding down left click and movin
 
 ![](./images/manual/rotatestamp.gif)
 
-You can also scale the resource before stamping by using the scrollwheel (or equivalent touchpad gesture), or by using the _Scale_ slider.
+You can also scale the resource before stamping by using the scrollwheel (or equivalent touchpad gesture), or by using the _Scale_ slider.  Hold shift to fine-tune scaling.
 
 ![](./images/manual/scalestamp.gif)
 
