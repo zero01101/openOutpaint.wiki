@@ -6,16 +6,16 @@ Current against: v0.0.13
 
 | Shortcut Key        | Description                                                                                        | Tool Image                                |
 | ------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| [`D`]               | Dream (txt2img) tool keyboard shortcut                                                             | ![image](./images/manual/dreamtool.png)        |
-| [`I`]               | img2img tool keyboard shortcut                                                                     | ![image](./images/manual/img2imgtool.png)      |
-| [`M`]               | mask brush tool keyboard shortcut                                                                  | ![image](./images/manual/maskbrushtool.png)    |
-| [`C`]               | color brush tool keyboard shortcut                                                                 | ![image](./images/manual/colorbrushtool.png)   |
-| [`S`]               | marquee select tool keyboard shortcut                                                              | ![image](./images/manual/selecttool.png)       |
-| [`U`]               | image stamp/upload tool keyboard shortcut                                                          | ![image](./images/manual/stamptool.png)        |
-| [`N`]               | interrogate tool keyboard shortcut                                                                 | ![image](./images/manual/interrogatetool.png)  |
-| [`CTRL`]+[`Z`]      | Undo last action (same as History Palette "undo" button)                                           | ![image](./images/manual/undobutton.png)       |
-| [`CTRL`]+[`Y`]      | Redo last action (same as History Palette "redo" button)                                           | ![image](./images/manual/redobutton.png)       |
-| {mouse scrollwheel} | Changes the size of the cursor reticle/mask brush - text changes to "brush size" for brushed tools | ![image](./images/manual/cursorsizeslider.png) |
+| [`D`]               | Dream (txt2img) tool keyboard shortcut                                                             | ![](./images/manual/dreamtool.png)        |
+| [`I`]               | img2img tool keyboard shortcut                                                                     | ![](./images/manual/img2imgtool.png)      |
+| [`M`]               | mask brush tool keyboard shortcut                                                                  | ![](./images/manual/maskbrushtool.png)    |
+| [`C`]               | color brush tool keyboard shortcut                                                                 | ![](./images/manual/colorbrushtool.png)   |
+| [`S`]               | marquee select tool keyboard shortcut                                                              | ![](./images/manual/selecttool.png)       |
+| [`U`]               | image stamp/upload tool keyboard shortcut                                                          | ![](./images/manual/stamptool.png)        |
+| [`N`]               | interrogate tool keyboard shortcut                                                                 | ![](./images/manual/interrogatetool.png)  |
+| [`CTRL`]+[`Z`]      | Undo last action (same as History Palette "undo" button)                                           | ![](./images/manual/undobutton.png)       |
+| [`CTRL`]+[`Y`]      | Redo last action (same as History Palette "redo" button)                                           | ![](./images/manual/redobutton.png)       |
+| {mouse scrollwheel} | Changes the size of the cursor reticle/mask brush - text changes to "brush size" for brushed tools | ![](./images/manual/cursorsizeslider.png) |
 
 ## Requirements
 
@@ -29,7 +29,7 @@ Example modifications:
 
 | webui-user.sh                        | webui-user.bat                        |
 | ------------------------------------ | ------------------------------------- |
-| ![image](./images/manual/webuiusersh.png) | ![image](./images/manual/webuiuserbat.png) |
+| ![](./images/manual/webuiusersh.png) | ![](./images/manual/webuiuserbat.png) |
 
 The flag `--gradio-debug` disables the API routes necessary for image generation and using it is incompatible with openOutpaint. Please remove it from your COMMANDLINE_ARGS before using openOutpaint, if applicable.
 
@@ -45,7 +45,7 @@ The Windows launch script explicitly binds openOutpaint to address 0.0.0.0 to av
 
 ## Main Interface
 
-![image](./images/manual/maininterface.png)
+![](./images/manual/maininterface.png)
 
 The primary interface of openOutpaint is the _canvas_ identified by the grey checkerboard pattern, and is generally interacted with using the _reticle_ (also called _bounding box_ or _cursor_) shown as the white square displaying the current tool state and pixel size.
 
@@ -63,7 +63,7 @@ Buttons in the context menus operate like toggle switches or checkboxes. Icons a
 
 ## Expandable Canvas
 
-![image](./images/manual/expando.gif)
+![](./images/manual/expando.gif)
 
 If you find yourself running out of room on your canvas, you can easily expand it effectively infinitely with the "arrow" buttons found on each border of the canvas and the dark green background. Clicking the arrow will request confirmation and input for how many pixels you'd like to expand the canvas. Canvas expansion is _not_ an undoable action.
 
@@ -71,7 +71,7 @@ If you find yourself running out of room on your canvas, you can easily expand i
 
 | Rest state (synced/congruent)          | Rest state (undersize/sharpen)                        | Rest state (oversize/blur)                            | Operation in progress                      | Unfocused/Settings Menu in use            |
 | -------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ----------------------------------------- |
-| ![image](./images/manual/reticleatrest.png) | ![image](./images/manual/reticleatrestmismatchedsmall.png) | ![image](./images/manual/reticleatrestmismatchedlarge.png) | ![image](./images/manual/reticleinprogress.png) | ![image](./images/manual/reticleunfocused.png) |
+| ![](./images/manual/reticleatrest.png) | ![](./images/manual/reticleatrestmismatchedsmall.png) | ![](./images/manual/reticleatrestmismatchedlarge.png) | ![](./images/manual/reticleinprogress.png) | ![](./images/manual/reticleunfocused.png) |
 
 The reticle will turn a shade of soft blue when "unfocused" and you're interacting with a setting or option, for example changing your prompt. You can simply click on the canvas to "refocus" the reticle which will return it to a white color.
 
@@ -82,7 +82,7 @@ Right-clicking will clear the content of the layer directly beneath the reticle.
 While a dream is in progress, the estimated completion is displayed at the top by way of completed percent, estimated seconds remaining, and a simple progress bar. The _Interrupt_ button will halt the dream at its current state.
 
 When the dream completes, a set of new controls is displayed:  
-![image](./images/manual/dreamcontrols.png)
+![](./images/manual/dreamcontrols.png)
 
 Some of these controls have shortcuts - mouse shortcuts will only function while the cursor is inside the dreamed region, which will turn the dream border red.
 
@@ -103,7 +103,7 @@ The controls and available shortcuts are detailed as follows:
 
 ## openOutpaint Window
 
-![image](./images/manual/openoutpaintwindow.png)
+![](./images/manual/openoutpaintwindow.png)
 
 ### Main
 
@@ -111,7 +111,7 @@ The controls and available shortcuts are detailed as follows:
 
 - Clicking the _Gear Icon_ on the title bar will open a new window where you can set a preferred resolution, maximum steps value, and minimum/maximum CFG values which will be applied upon refreshing the page. You can also toggle _Lie to HRfix_ which does not require a refresh.
 
-![image](./images/manual/settingswindow.png)
+![](./images/manual/settingswindow.png)
 
 - _Canvas Size_: sets the size of the paintable canvas in pixels; defaults to `2048x2048`
 - _Max Steps_: sets the maximum value of the SD settings "steps" slider; defaults to `70`
@@ -127,16 +127,16 @@ The controls and available shortcuts are detailed as follows:
 - The _Host_ input is where you can change the value of your A1111 webUI's local address. The indicator on the side will flyout with a connection status if hovered over, and clicking on the status indicator will force a connection status check.
   | connected | disconnected | API not enabled | CORS issue |
   | --- | --- | --- | --- |
-  | ![image](./images/manual/connectedtohost.png) | ![image](./images/manual/disconnectedfromhost.png) | ![image](./images/manual/apinotenabled.png) | ![image](./images/manual/corsissue.png) |
+  | ![](./images/manual/connectedtohost.png) | ![](./images/manual/disconnectedfromhost.png) | ![](./images/manual/apinotenabled.png) | ![](./images/manual/corsissue.png) |
 
   - If using openOutpaint as a webUI extension, modifying the host field will be disabled by default, and the value will be automatically set with the address used to access webUI:  
-     ![image](./images/manual/extensiondisabledhost.png)
+     ![](./images/manual/extensiondisabledhost.png)
   - You can double-click the disabled field to force-enable editing, and will be prompted to confirm:  
-    ![image](./images/manual/extensionhostoverride.png)
+    ![](./images/manual/extensionhostoverride.png)
 
 ### Prompts
 
-![image](./images/manual/prompts.png)
+![](./images/manual/prompts.png)
 
 - Prompt fields will expand after being clicked to give you more room to type. The reticle will turn blue while the prompt inputs are active. You can return to normal reticle operation by simply clicking on the canvas or outside of a prompt input.
 
@@ -148,11 +148,11 @@ The controls and available shortcuts are detailed as follows:
 
 - The large blue button on the right-hand side is the _prompt history_ panel. It keeps a local history of the prompts you've used this session, listed in positive/negative/style cells that can be clicked to quickly apply to the applicable prompt input. Prompt history is not saved between sessions.
 
-![image](./images/manual/prompthistory.png)
+![](./images/manual/prompthistory.png)
 
 ### Stable Diffusion Settings
 
-![image](./images/manual/stablediffusionsettings.png)
+![](./images/manual/stablediffusionsettings.png)
 
 Most of the following fields are common to Stable Diffusion inherently and some understanding of how they operate is assumed.
 
@@ -224,7 +224,7 @@ With that in mind, if you're trying to do something particularly complex requiri
 
 ### Save/Upscaling
 
-![image](./images/manual/saveupscalingsettings.png)
+![](./images/manual/saveupscalingsettings.png)
 
 - The _Save Canvas_ button will export the current state of your canvas, cropping to the boundaries of the dream.
 
@@ -238,7 +238,7 @@ With that in mind, if you're trying to do something particularly complex requiri
 
 ### Debug Info
 
-![image](./images/manual/debuginfo.png)
+![](./images/manual/debuginfo.png)
 
 You can see the values of your mouse position and the different values used for grid snapping and canvas offsets here, as well as any actively held mouse button. This is primarily useful for development purposes and won't be much use to end users.
 
@@ -258,23 +258,23 @@ Common toggle buttons found in context menus:
 
 |          | Snap to Grid                              | Invert Mask                                 | Preserve Brushed Masks                                | Keep Unmasked                                 |
 | -------- | ----------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
-| enabled  | ![image](./images/manual/gridsnapenabled.png)  | ![image](./images/manual/invertmaskenabled.png)  | ![image](./images/manual/preservebrushedmasksenabled.png)  | ![image](./images/manual/keepunmaskedenabled.png)  |
-| disabled | ![image](./images/manual/gridsnapdisabled.png) | ![image](./images/manual/invertmaskdisabled.png) | ![image](./images/manual/preservebrushedmasksdisabled.png) | ![image](./images/manual/keepunmaskeddisabled.png) |
+| enabled  | ![](./images/manual/gridsnapenabled.png)  | ![](./images/manual/invertmaskenabled.png)  | ![](./images/manual/preservebrushedmasksenabled.png)  | ![](./images/manual/keepunmaskedenabled.png)  |
+| disabled | ![](./images/manual/gridsnapdisabled.png) | ![](./images/manual/invertmaskdisabled.png) | ![](./images/manual/preservebrushedmasksdisabled.png) | ![](./images/manual/keepunmaskeddisabled.png) |
 
 You can also hover your mouse over the buttons for a tooltip.
 
 ## History Palette
 
-![image](./images/manual/historypalette.png)
+![](./images/manual/historypalette.png)
 
 This is a simple but functional history log. You can freely undo previous options and redo them with the buttons at the bottom of the palette window, the keyboard shortcuts, or simply clicking on a specific history entry in the log.
 
 Note in the example image, step 6 is currently highlighted. Steps 7 and 8 are now considered in a "future" state, and any modifications to history at this point will negate their existence. For example, if a dream was placed and accepted on the canvas at this state, the history palette would change to the following and the two future-state "color brush draw" events are lost forever:  
-![image](./images/manual/modifiedhistory.png)
+![](./images/manual/modifiedhistory.png)
 
 ## Layers Palette
 
-![image](./images/manual/layerspalette.png)
+![](./images/manual/layerspalette.png)
 
 Dream canvas layers can be managed here. Layer use is optional but _strongly recommended_ particularly for color sketch work.
 
@@ -294,11 +294,11 @@ The controls on the bottom of the palette are as follows:
 
 ## Toolbox
 
-![image](./images/manual/toolbox.png)
+![](./images/manual/toolbox.png)
 
 ### Dream
 
-![image](./images/manual/dreamtool.png)
+![](./images/manual/dreamtool.png)
 
 The bread-and-butter tool of openOutpaint, used for txt2img on blank space, outpainting, and masked inpainting.
 
@@ -309,15 +309,15 @@ This tool will generate white marching ants while an active dream processing ope
 
 You can queue as many dreams to be processed as you'd like. Queued dreams can be canceled before processing, and their unprocessed regions are displayed in blue marching ants.
 
-![image](./images/manual/dreamqueueing.png)
+![](./images/manual/dreamqueueing.png)
 
 You can also drag an arbitrary reticle to create a custom region dream. You may need to enable the HRfix option depending on the size of your region. Once the rectangle is drawn, left-click while the cursor is inside the region (the border will turn red) to confirm the region, or right-click anywhere to cancel the custom reticle.
 
-![image](./images/manual/arbitraryreticle.gif)
+![](./images/manual/arbitraryreticle.gif)
 
 **Dream Context Menu**
 
-![image](./images/manual/dreamcontext.png)
+![](./images/manual/dreamcontext.png)
 
 - _Cursor Size_: adjusts the openOutpaint reticle size (and Stable Diffusion resolution _if Sync cursor size_ is enabled).
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
@@ -328,13 +328,13 @@ You can also drag an arbitrary reticle to create a custom region dream. You may 
 - _Outpaint Type_: allows you to set the img2img type applied to outpainting, separately from the type applied to inpainting. "Original" is strongly suggested to be avoided for outpainting. Example using default openOutpaint prompts, DDIM, 30 steps, seed 2346, runwayML inpainting 1.5, CFG 7, outpainting vertically for 192px:
   | initial image | fill | original | latent noise | latent nothing |
   | --- | --- | --- | --- | --- |
-  | ![image](./images/manual/outpainttestfish.png) | ![image](./images/manual/outpaintfill.png) | ![image](./images/manual/outpaintoriginal.png) | ![image](./images/manual/outpaintlatentnoise.png) | ![image](./images/manual/outpaintlatentnothing.png) |
+  | ![](./images/manual/outpainttestfish.png) | ![](./images/manual/outpaintfill.png) | ![](./images/manual/outpaintoriginal.png) | ![](./images/manual/outpaintlatentnoise.png) | ![](./images/manual/outpaintlatentnothing.png) |
 - _Overmask Px_: Possibly better described as "edge feathering", programmatically adds x pixels of semi-random mask blotching over image boundary edges to attempt to increase coherence and camouflage seams - please see [this discussion](https://github.com/zero01101/openOutpaint/discussions/27) for further information.
 - _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output. See [here](https://github.com/zero01101/openOutpaint/discussions/139) and [here](https://github.com/zero01101/openOutpaint/pull/140) for context and discussion.
 
 ### Img2Img
 
-![image](./images/manual/img2imgtool.png)
+![](./images/manual/img2imgtool.png)
 
 This tool allows for img2img functionality against existing dreams.
 
@@ -350,7 +350,7 @@ _[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt comple
 
 **Img2Img Context Menu**
 
-![image](./images/manual/img2imgcontext.png)
+![](./images/manual/img2imgcontext.png)
 
 - _Cursor Size_: adjusts the openOutpaint reticle size
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
@@ -362,22 +362,22 @@ _[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt comple
 - _Inpaint Type_: allows you to set the img2img type applied to inpainting. "Original" is suggested for inpainting. Example using default openOutpaint prompts, DDIM, 30 steps, seed 9865, runwayML inpainting 1.5, CFG 7, denoising .7, border mask gradient enabled, keep border size 64:
   | initial image and mask | fill | original | latent noise | latent nothing |
   | --- | --- | --- | --- | --- |
-  | ![image](./images/manual/inpainttestfish.png) | ![image](./images/manual/inpaintfill.png) | ![image](./images/manual/inpaintoriginal.png) | ![image](./images/manual/inpaintlatentnoise.png) | ![image](./images/manual/inpaintlatentnothing.png) |
+  | ![](./images/manual/inpainttestfish.png) | ![](./images/manual/inpaintfill.png) | ![](./images/manual/inpaintoriginal.png) | ![](./images/manual/inpaintlatentnoise.png) | ![](./images/manual/inpaintlatentnothing.png) |
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
 - _Inpaint Full Resolution_: enables or disables A1111 ~~full resolution~~ "only masked area" inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-area) for further details.
   | enabled | disabled |
   | --- | --- |
-  | ![image](./images/manual/inpaintfullresolutionenabled.png) | ![image](./images/manual/inpaintfullresolutiondisabled.png)
+  | ![](./images/manual/inpaintfullresolutionenabled.png) | ![](./images/manual/inpaintfullresolutiondisabled.png)
 - _Border Mask Gradient_: applies a soft gradient to the border mask if applied
   | enabled | disabled |
   | --- | --- |
-  | ![image](./images/manual/bordermaskgradientenabled.png) | ![image](./images/manual/bordermaskgradientdisabled.png)
+  | ![](./images/manual/bordermaskgradientenabled.png) | ![](./images/manual/bordermaskgradientdisabled.png)
 - _Keep Border Size_: if set greater than 0, this prevents the content of the image _X_ pixels away from the image edge from being modified.
 - _Generate-ahead count_: contiunually generates dreams (quantity limited by the slider value) after the initial generation batch so you can conveniently browse a constant firehose of output. See [here](https://github.com/zero01101/openOutpaint/discussions/139) and [here](https://github.com/zero01101/openOutpaint/pull/140) for context and discussion.
 
 ### Mask Brush
 
-![image](./images/manual/maskbrushtool.png)
+![](./images/manual/maskbrushtool.png)
 
 This tool allows you to paint masks over regions of your image that you want to prepare for modification while leaving the rest of the image alone, or vice versa if you use mask inversion.
 
@@ -389,7 +389,7 @@ Please note that mask brush actions are not "historical" items and will not appe
 
 **Mask Brush Context Menu**
 
-![image](./images/manual/maskbrushcontext.png)
+![](./images/manual/maskbrushcontext.png)
 
 - _Brush Size_: adjusts the size of the brush blob, can also be controlled using mousewheel scrolling
 - _Brush Opacity_: adjusts the opacity of the painted brushstrokes, which can affect resultant output
@@ -399,7 +399,7 @@ Please note that mask brush actions are not "historical" items and will not appe
 
 ### Color Brush
 
-![image](./images/manual/colorbrushtool.png)
+![](./images/manual/colorbrushtool.png)
 
 This tool allows you to sketch new images, practically exclusively for later use with the img2img tool.
 
@@ -411,12 +411,12 @@ Please note that while color brush actions are "historical" and can be undone, i
 
 **Color Brush Context Menu**
 
-![image](./images/manual/colorbrushcontext.png)
+![](./images/manual/colorbrushcontext.png)
 
 - _Affect Mask_: this option enables or disables the automatic generation of brushed mask to match the sketch. Unless you're legitimately an mspaint deity, you'll almost certainly want to leave this option turned on.
   | enabled | disabled |
   | --- | --- |
-  | ![image](./images/manual/affectmaskenabled.png) | ![image](./images/manual/affectmaskdisabled.png)
+  | ![](./images/manual/affectmaskenabled.png) | ![](./images/manual/affectmaskdisabled.png)
 - _Brush Size_: adjusts the size of the brush blob, can also be controlled using mousewheel scrolling
 - _Brush Opacity_: adjusts the opacity of the painted brushstrokes, which can affect resultant output
 - _Brush Blur_: adjusts the edge blurring of the painted brushstrokes, which can affect resultant output
@@ -425,52 +425,52 @@ Please note that while color brush actions are "historical" and can be undone, i
 
 ### Marquee Select
 
-![image](./images/manual/selecttool.png)
+![](./images/manual/selecttool.png)
 
 This tool allows you to select an arbitrary portion of the output canvas. The selection can be moved, scaled, saved, or deleted as desired.
 
 You can rotate (circular handle, center of top edge) or scale (square handles, image corners) selections by clicking and dragging the appropriate handles. Hold shift to snap on 45-degree angles while rotating.
 
-![image](./images/manual/rotateandscalehandles.png)
+![](./images/manual/rotateandscalehandles.png)
 
 - Move the selection by simply dragging within the selected region
 - Scale the selection by dragging one of the corner boxes
 - Delete the selection with the [`DEL`] key
 - Respects and interacts with layer selections  
-  ![image](./images/manual/layerselect.gif)
+  ![](./images/manual/layerselect.gif)
 
 This tool does not use the common reticle cursor, but instead uses a crosshair.
 
 **Marquee Select Context Menu**
 
-![image](./images/manual/selectcontext.png)
+![](./images/manual/selectcontext.png)
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement and selection movement/scaling
 - _Keep Aspect Ratio_: if enabled, constrains any scaling of the selection to match the original selection's aspect ratio. If disabled, you can squash and stretch that thing however you'd like to.
   | enabled | disabled |
   | --- | --- |
-  | ![image](./images/manual/keepaspectratioenabled.png) | ![image](./images/manual/keepaspectratiodisabled.png)
+  | ![](./images/manual/keepaspectratioenabled.png) | ![](./images/manual/keepaspectratiodisabled.png)
 - _Use Clipboard_: will be disabled entirely if unsupported by your browser's privacy/security settings. Allows you to copy selected region to your system clipboard using [`CTRL`]+[`C`], or paste image data onto the canvas using [`CTRL`]+[`V`].
   | enabled | disabled |
   | --- | --- |
-  | ![image](./images/manual/useclipboardenabled.png) | ![image](./images/manual/useclipboarddisabled.png)
+  | ![](./images/manual/useclipboardenabled.png) | ![](./images/manual/useclipboarddisabled.png)
 - _Peek Opacity_: allows you to see an onion-skinned transparency of a selection made on a lower layer.
-  ![image](./images/manual/peek.gif)
+  ![](./images/manual/peek.gif)
 - _Save Sel._ button: downloads the defined region of the selected layer as a .png to your computer
 - _Resource_ button: adds the defined region of the selected layer as a stampable resource
 - _Save Vis._ button: downloads the defined region of all visible layers as a .png to your computer
 - _Vis. to Res._ button: adds the defined region of all visible layers as a stampable resource
 
 For instance, given the following image content and layer structure with "sea 1" selected:
-  ![image](./images/manual/selvsvis01.png)
+  ![](./images/manual/selvsvis01.png)
 
   | Save Sel/Resource                   | Save Vis./Vis. to Res.              |
   | ----------------------------------- | ----------------------------------- |
-  | ![image](./images/manual/selvsvis02.png) | ![image](./images/manual/selvsvis03.png) |
+  | ![](./images/manual/selvsvis02.png) | ![](./images/manual/selvsvis03.png) |
 
 ### Stamp
 
-![image](./images/manual/stamptool.png)
+![](./images/manual/stamptool.png)
 
 This tool allows you to stamp resources which can be imported from arbitrary images already on your computer, selections made by the Marquee Select tool, or individual dreams presented in a prior batch. You can simply drag an image file over the resource browser or use the _Upload Image_ button to add images from your computer.
 
@@ -478,11 +478,11 @@ A selected image can be unselected either by clicking it again in the resource b
 
 You can rotate the resource before stamping by holding down left click and moving your mouse. Hold shift to snap on 45-degree angles.
 
-![image](./images/manual/rotatestamp.gif)
+![](./images/manual/rotatestamp.gif)
 
 You can also scale the resource before stamping by using the scrollwheel (or equivalent touchpad gesture), or by using the _Scale_ slider.  Hold shift to fine-tune scaling.
 
-![image](./images/manual/scalestamp.gif)
+![](./images/manual/scalestamp.gif)
 
 Resources are preserved between sessions in browser [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) storage.
 
@@ -490,7 +490,7 @@ This tool does not use the common reticle cursor, but instead uses a crosshair a
 
 **Stamp Context Menu**
 
-![image](./images/manual/stampcontext.png)
+![](./images/manual/stampcontext.png)
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement
 - _Scale_ slider: adjusts the size of the stamped resource, from 0.01x to 10x. Affected by scrollwheel/gesture.
@@ -502,7 +502,7 @@ This tool does not use the common reticle cursor, but instead uses a crosshair a
 
 ### Interrogate
 
-![image](./images/manual/interrogatetool.png)
+![](./images/manual/interrogatetool.png)
 
 This tool will send the image region under the reticle to the CLIP interrogation endpoint exposed in A1111 webUI, and offer you the option to replace your current prompt with its resultant output.
 
@@ -510,7 +510,7 @@ This tool will generate green marching ants while an operation is in progress.
 
 **Interrogate Context Menu**
 
-![image](./images/manual/interrogatecontext.png)
+![](./images/manual/interrogatecontext.png)
 
 - _Cursor Size_: adjusts the openOutpaint reticle size
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
