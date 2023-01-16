@@ -65,7 +65,7 @@ Buttons in the context menus operate like toggle switches or checkboxes. Icons a
 
 ![](./images/manual/expando.gif)
 
-If you find yourself running out of room on your canvas, you can easily expand it effectively infinitely with the "arrow" buttons found on each border of the canvas and the dark green background. Clicking the arrow will request confirmation and input for how many pixels you'd like to expand the canvas. Canvas expansion is _not_ an undoable action.
+If you find yourself running out of room on your canvas, you can easily expand it effectively infinitely with the "arrow" buttons found on each border of the canvas and the dark green background. Clicking the arrow will request confirmation and input for how many pixels you'd like to expand the canvas. You can also hold [`CTRL`] and click to expand the default or last-used pixel amount without the confirmation. Canvas expansion is _not_ an undoable action.
 
 ## Reticle
 
