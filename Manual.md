@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.13
+Current against: v0.0.13.1
 
 ## Nearly universal controls
 
@@ -41,7 +41,7 @@ The Windows launch script explicitly binds openOutpaint to address 0.0.0.0 to av
 
 ## Direct A1111 webUI Extension
 
-[openOutpaint is now available as a native A1111 extension](https://github.com/zero01101/openOutpaint-webUI-extension) directly from within webUI. Simply open the "Extensions" tab, open the "Available" subtab, and click the "Load From" button with the default index URL value. openOutpaint should appear in the list of available extensions you can install directly into webUI. Doing so will allow you to remove the `--cors-allow-origins` flag from your webui-user launch script, but does still require the `--api` flag to be set.
+[openOutpaint is now available as a native A1111 extension](https://github.com/zero01101/openOutpaint-webUI-extension) directly from within webUI. Simply open the "Extensions" tab, open the "Available" subtab, and click the "Load From" button with the default index URL value. openOutpaint should appear in the list of available extensions you can install directly into webUI. Doing so will allow you to remove the `--cors-allow-origins` flag from your webui-user launch script, but does still require the `--api` flag to be set. You can also enable the `--lock-oo-submodule` flag to prevent the extension from updating the main openOutpaint component as of [d903006](https://github.com/zero01101/openOutpaint-webUI-extension/commit/d903006a96121c649a00fa0abf676eda712ae254) in the event that you wish to checkout and use a particular revision.
 
 ## Main Interface
 
@@ -196,13 +196,15 @@ With that in mind, if you're trying to do something particularly complex requiri
 
     We genuinely, strongly recommend lying to HRfix. It won't mind.
 
-- The _Choose HRfix Upscaler_ allows you to select your desired upscaler to use with HRfix. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
+- The _HRfix Steps_ slider allows you to set a different number of steps for the second pass.  If set to zero, uses the number of steps specified in the regular _Steps_ slider.
 
+- The _Choose HRfix Upscaler_ allows you to select your desired upscaler to use with HRfix. This option is unavailable if _Apply txt2img HRfix_ is not enabled. 
   - NOTE: as of 2023-01-03, the Latent upscalers [crash when used with an inpainting model](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6281)
-
----
+  - MORE NOTE: as of 2023-01-23, the upscalers are [temporarily a hardcoded list](https://github.com/zero01101/openOutpaint/issues/183#issuecomment-1401138049) and could possibly be buggy.  Please [report any bugs experienced to the issue tracker](https://github.com/zero01101/openOutpaint/issues/new/choose).
 
 - The _HR Denoising_ slider allows you to set the denoising strength applied to the HRfix upscaler. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
+
+---
 
 - The _Restore Faces_ option applies face restoration based on the parameters set in A1111 webUI if enabled.
 
@@ -225,6 +227,8 @@ With that in mind, if you're trying to do something particularly complex requiri
 ### Save/Upscaling
 
 ![](./images/manual/saveupscalingsettings.png)
+
+*NOTE: as of 2023-01-23, the upscalers are [temporarily a hardcoded list](https://github.com/zero01101/openOutpaint/issues/183#issuecomment-1401138049) and could possibly be buggy.  Please [report any bugs experienced to the issue tracker](https://github.com/zero01101/openOutpaint/issues/new/choose).*
 
 - The _Save Canvas_ button will export the current state of your canvas, cropping to the boundaries of the dream.
 
