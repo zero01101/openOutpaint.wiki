@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.13.1
+Current against: v0.0.13.2
 
 ## Nearly universal controls
 
@@ -227,8 +227,6 @@ With that in mind, if you're trying to do something particularly complex requiri
 ### Save/Upscaling
 
 ![](./images/manual/saveupscalingsettings.png)
-
-*NOTE: as of 2023-01-23, the upscalers are [temporarily a hardcoded list](https://github.com/zero01101/openOutpaint/issues/183#issuecomment-1401138049) and could possibly be buggy.  Please [report any bugs experienced to the issue tracker](https://github.com/zero01101/openOutpaint/issues/new/choose).*
 
 - The _Save Canvas_ button will export the current state of your canvas, cropping to the boundaries of the dream.
 
