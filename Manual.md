@@ -39,7 +39,7 @@ openOutpaint comes with a very simple launch script for Windows (`openOutpaint.b
 
 The Windows launch script explicitly binds openOutpaint to address 0.0.0.0 to avoid inadvertantly binding to an IPv6 address.
 
-## Direct A1111 webUI Extension
+## AUTOMATIC1111 webUI Extension
 
 [openOutpaint is now available as a native A1111 extension](https://github.com/zero01101/openOutpaint-webUI-extension) directly from within webUI. Simply open the "Extensions" tab, open the "Available" subtab, and click the "Load From" button with the default index URL value. openOutpaint should appear in the list of available extensions you can install directly into webUI. Doing so will allow you to remove the `--cors-allow-origins` flag from your webui-user launch script, but does still require the `--api` flag to be set. You can also enable the `--lock-oo-submodule` flag to prevent the extension from updating the main openOutpaint component as of [d903006](https://github.com/zero01101/openOutpaint-webUI-extension/commit/d903006a96121c649a00fa0abf676eda712ae254) in the event that you wish to checkout and use a particular revision.
 
