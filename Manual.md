@@ -331,6 +331,8 @@ You can also drag an arbitrary reticle to create a custom region dream. You may 
 
 ![](./images/manual/dreamcontext.png)
 
+_Please see the general [context menu section](#context-menu) for common context icon information._
+
 - _Cursor Size_: adjusts the openOutpaint reticle size (and Stable Diffusion resolution _if Sync cursor size_ is enabled).
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
 - _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details.
@@ -363,6 +365,8 @@ _[PROTIP](https://doomwiki.org/wiki/Protip_meme): try leaving your prompt comple
 **Img2Img Context Menu**
 
 ![](./images/manual/img2imgcontext.png)
+
+_Please see the general [context menu section](#context-menu) for common context icon information._
 
 - _Cursor Size_: adjusts the openOutpaint reticle size
 - _Snap to Grid_: enables or disables grid snapping for reticle placement
@@ -457,7 +461,7 @@ This tool does not use the common reticle cursor, but instead uses a crosshair.
 
 ![](./images/manual/selectcontext.png)
 
-- _Snap to Grid_: enables or disables grid snapping for crosshair placement and selection movement/scaling
+- _Snap to Grid_: enables or disables grid snapping for crosshair placement and selection movement/scaling. Please see the general [context menu section](#context-menu) for common context icon information.
 - _Keep Aspect Ratio_: if enabled, constrains any scaling of the selection to match the original selection's aspect ratio. If disabled, you can squash and stretch that thing however you'd like to.
   | enabled | disabled |
   | --- | --- |
@@ -504,7 +508,7 @@ This tool does not use the common reticle cursor, but instead uses a crosshair a
 
 ![](./images/manual/stampcontext.png)
 
-- _Snap to Grid_: enables or disables grid snapping for crosshair placement
+- _Snap to Grid_: enables or disables grid snapping for crosshair placement. Please see the general [context menu section](#context-menu) for common context icon information.
 - _Scale_ slider: adjusts the size of the stamped resource, from 0.01x to 10x. Affected by scrollwheel/gesture.
 - _Resource Browser_: the current resources available for stamping. Click a resource to select it, click it again to unselect it. Double-click the title to rename.
   - Hovering the mouse cursor over a resource will display a preview of the image
@@ -525,4 +529,4 @@ This tool will generate green marching ants while an operation is in progress.
 ![](./images/manual/interrogatecontext.png)
 
 - _Cursor Size_: adjusts the openOutpaint reticle size
-- _Snap to Grid_: enables or disables grid snapping for reticle placement
+- _Snap to Grid_: enables or disables grid snapping for reticle placement. Please see the general [context menu section](#context-menu) for common context icon information.
