@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.13.2
+Current against: v0.0.14
 
 ## Nearly universal controls
 
@@ -123,6 +123,17 @@ The controls and available shortcuts are detailed as follows:
   - An upscaling factor of 1x will will result in no change to the resolution, but it does... something to the image, and it's generally unpleasant.
 
 ---
+
+- The _Workspaces_ section allows you to save/load/import/export sessions, including layers, history, canvas size, etc.  
+  - Clicking the "..." button presents additional options. Left-to-right:
+    - Save Workspace
+    - Rename Workspace
+    - Show/Hide additional options
+    - Export Workspace
+    - Import Workspace 
+    - Delete Workspace (unavailable on _Default_)  
+    
+    ![](./images/manual/workspaces.png)
 
 - The _Host_ input is where you can change the value of your A1111 webUI's local address. The indicator on the side will flyout with a connection status if hovered over, and clicking on the status indicator will force a connection status check.
   | connected | disconnected | API not enabled | CORS issue |
