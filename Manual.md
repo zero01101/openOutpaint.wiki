@@ -211,7 +211,6 @@ With that in mind, if you're trying to do something particularly complex requiri
 
 - The _Choose HRfix Upscaler_ allows you to select your desired upscaler to use with HRfix. This option is unavailable if _Apply txt2img HRfix_ is not enabled. 
   - NOTE: as of 2023-01-03, the Latent upscalers [crash when used with an inpainting model](https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6281)
-  - MORE NOTE: as of 2023-01-23, the upscalers are [temporarily a hardcoded list](https://github.com/zero01101/openOutpaint/issues/183#issuecomment-1401138049) and could possibly be buggy.  Please [report any bugs experienced to the issue tracker](https://github.com/zero01101/openOutpaint/issues/new/choose).
 
 - The _HR Denoising_ slider allows you to set the denoising strength applied to the HRfix upscaler. This option is unavailable if _Apply txt2img HRfix_ is not enabled.
 
