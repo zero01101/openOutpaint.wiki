@@ -35,4 +35,4 @@
 | [0.0.13](https://github.com/zero01101/openOutpaint/commit/87cc1d8fa94b0c34df92958f30ff85405432c9e3) | fancy-pants scroll-wheel scaling and drag rotation for stamped images, adds rotation to marquee selections, model refresh button, promptless expando-canvas ctrl shortcut |
 | [0.0.13.1](https://github.com/zero01101/openOutpaint/commit/85776d86371cd8d07cf92661499da71dfa4ea53a) | miserable temporary upscaler hardcoded list grumble grumble |
 | [0.0.13.2](https://github.com/zero01101/openOutpaint/commit/bd5581fdbf3a7dbe1637ece4684a0fb18129aacd) | removal of hacky upscalers API request entirely, endpoint now reliably returns correct upscalers <3 still falls back to hardcoded list in case of error response |
-| [0.0.14](https://github.com/zero01101/openOutpaint/commit/c7a68f3e37eaea954f0ce0030438e47ec9659848) | workspaces! |
+| [0.0.14](https://github.com/zero01101/openOutpaint/commit/c7a68f3e37eaea954f0ce0030438e47ec9659848) | workspaces! activity log! |
