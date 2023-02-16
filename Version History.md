@@ -36,3 +36,4 @@
 | [0.0.13.1](https://github.com/zero01101/openOutpaint/commit/85776d86371cd8d07cf92661499da71dfa4ea53a) | miserable temporary upscaler hardcoded list grumble grumble |
 | [0.0.13.2](https://github.com/zero01101/openOutpaint/commit/bd5581fdbf3a7dbe1637ece4684a0fb18129aacd) | removal of hacky upscalers API request entirely, endpoint now reliably returns correct upscalers <3 still falls back to hardcoded list in case of error response |
 | [0.0.14](https://github.com/zero01101/openOutpaint/commit/c7a68f3e37eaea954f0ce0030438e47ec9659848) | workspaces! activity log! |
+| [0.0.14.1](https://github.com/zero01101/openOutpaint/commit/6bc3043fc34bde27f33c536fb3987d799371c531) | custom alert notifications, autozoom on send, stamp mirror option |
