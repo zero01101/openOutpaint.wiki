@@ -8,7 +8,7 @@
 
 - [@jasonmhead](https://github.com/jasonmhead) - [the most minimal launch script](https://github.com/zero01101/openOutpaint/pull/1)
 
-- [@ribawaja](https://github.com/ribawaja) - [eager generation](https://github.com/zero01101/openOutpaint/pull/140/)
+- [@ribawaja](https://github.com/ribawaja) - [eager generation](https://github.com/zero01101/openOutpaint/pull/140/), [batch image result starring/favoriting](https://github.com/zero01101/openOutpaint/pull/196)
 
 - [@vladmandic](https://github.com/vladmandic) - [improved logic for page-leaving alert](https://github.com/zero01101/openOutpaint/pull/152), [buffed install process for extension](https://github.com/zero01101/openOutpaint-webUI-extension/pull/19)
 

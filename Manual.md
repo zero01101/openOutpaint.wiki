@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.14
+Current against: v0.0.15
 
 ## Nearly universal controls
 
@@ -91,7 +91,7 @@ The controls and available shortcuts are detailed as follows:
 | Button | Description                                                                                                                | Keyboard Shortcut | Mouse Shortcut |
 | ------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------- | -------------- |
 | <      | Previous Image/Decrement Image Index                                                                                       | [`←`]             | (scroll down)  |
-| X/Y    | Displays which image in batch you're currently viewing. Click this button to return to image 0 (unchanged or empty space). |                   |                |
+| X/Y (index)   | Displays which image in batch you're currently viewing. Click this button to return to image 0 (unchanged or empty space). |                   |                |
 | >      | Next Image/Increment Image Index                                                                                           | [`→`]             | (scroll up)    |
 | +      | Request an additional batch of images                                                                                      | [`+`]             | (middle click) |
 | -      | Remove the currently displayed image from the batch                                                                        | [`-`]             | (right click)  |
@@ -100,6 +100,10 @@ The controls and available shortcuts are detailed as follows:
 | R      | Save the currently displayed image as a stampable resource                                                                 |                   |                |
 | S      | Save a copy of the currently displayed image (within the marching ants boundary box) to your computer                      |                   |                |
 | U      | Use the currently displayed image's seed for future dreams (hover over the button to view the seed)                        |                   |                |
+| *      | Marks the currently displayed image as a favorite - hold [`SHIFT`] to only view favorited dreams while scrolling around results. | [`*`] | |
+
+Favorited images will be displayed with an asterisk in the X/Y (index) button.  
+![](./images/manual/favoriteddream.png)
 
 ## openOutpaint Window
 
@@ -121,10 +125,11 @@ The controls and available shortcuts are detailed as follows:
   - For example, a 1024x1024 reticle with HRfix scale factor set to 2 will send the API a request for a 512x512 image, upscaled 2x. openOutpaint will then receive an image of 1024x1024 in response.
   - A 512x512 reticle with the HRfix scale factor mistakenly left on 4 will send the API a request for a 128x128 image, upscaled 4x. This will almost undoubtedly look horrible.
   - An upscaling factor of 1x will will result in no change to the resolution, but it does... something to the image, and it's generally unpleasant.
+- _New Layer per Dream_: automatically creates a new layer for each dream or img2img operation performed if enabled
 
 ---
 
-- The _Workspaces_ section allows you to save/load/import/export sessions, including layers, history, canvas size, etc.  
+- The _Workspaces_ section at the very top of the main menu options allows you to save/load/import/export sessions, including layers, history, canvas size, etc.  
   - Clicking the "..." button presents additional options. Left-to-right:
     - Save Workspace
     - Rename Workspace
@@ -268,10 +273,10 @@ The contents of this section change dependent on the tool being used. Each tool 
 
 Common toggle buttons found in context menus:
 
-|          | Snap to Grid                              | Invert Mask                                 | Preserve Brushed Masks                                | Keep Unmasked                                 |
-| -------- | ----------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
-| enabled  | ![](./images/manual/gridsnapenabled.png)  | ![](./images/manual/invertmaskenabled.png)  | ![](./images/manual/preservebrushedmasksenabled.png)  | ![](./images/manual/keepunmaskedenabled.png)  |
-| disabled | ![](./images/manual/gridsnapdisabled.png) | ![](./images/manual/invertmaskdisabled.png) | ![](./images/manual/preservebrushedmasksdisabled.png) | ![](./images/manual/keepunmaskeddisabled.png) |
+|          | Snap to Grid | Invert Mask | Preserve Brushed Masks | Keep Unmasked | Remove ("carve") Background/Identical Pixels | 
+| -------- | ----------------------------------------- | -------------------------------------------| ----------------------------------------------------- | --------------------------------------------- | --- |
+| enabled  | ![](./images/manual/gridsnapenabled.png)  | ![](./images/manual/invertmaskenabled.png)  | ![](./images/manual/preservebrushedmasksenabled.png)  | ![](./images/manual/keepunmaskedenabled.png)  | ![](./images/manual/bgcarveenabled.png) |
+| disabled | ![](./images/manual/gridsnapdisabled.png) | ![](./images/manual/invertmaskdisabled.png) | ![](./images/manual/preservebrushedmasksdisabled.png) | ![](./images/manual/keepunmaskeddisabled.png) | ![](./images/manual/bgcarvedisabled.png) | 
 
 You can also hover your mouse over the buttons for a tooltip.
 
@@ -303,6 +308,47 @@ The controls on the bottom of the palette are as follows:
 | Move Layer Down  | Moves the currently selected layer down one rung in the stack                     |
 | Merge Layer Down | Merges the currently selected layer with the layer directly below it in the stack |
 | Delete Layer     | Deletes the currently selected layer                                              |
+
+## Script
+
+![](./images/manual/emptyscript.png)
+
+The _Script_ functionality is currently a bit experimental and minimally functional, and thus is somewhat "hidden" behind a hotkey ([`~`]).  There are a few built-in scripts (Loopback, Prompt Matrix, and X/Y/Z Plot) and a slot for a user-defined custom script which will be saved to localstorage.
+ - The _Script Name_ field must contain the name as it is displayed within A1111 webUI. 
+ - The _Script Args_ field content must be encapsulated in square brackets and formatted properly, and defaults to empty square brackets if no localstorage value is found.
+    - Integers/Floats must be passed bare, but floats must contain a leading zero if the value is less than 1.  (e.g. _3.756_ or _0.2_, but not _.2_)
+    - Bools must be passed bare and in lowercase (i.e. _true_ or _false_)
+    - Strings/Enums must be encapsulated in double-quotes (e.g. _"value"_)
+    - Int/Float ranges must be encapsulated in double quotes (e.g. _"0.1-2.5"_, _"2-12 [6]"_)
+
+Built-in scripts can have the arguments list hovered over to display hints about the parameter order and accepted values, as well as default values applied.  
+  - Built-in scripts cannot have their name changed, and they do _not_ save user changes to default values to localstorage; however, your settings should persist for the duration of your current session.
+
+![](./images/manual/scripttooltip.png)
+
+Using a custom script generally requires you to inspect the script's _.py_ file to understand the parameters it expects.  Let's look at _prompt\_matrix.py_ as an example to see how it's set up.
+  - First, take note of the `title` definition  
+  ![](./images/manual/promptmatrixtitle.png)  
+  - Enter it as shown into the _Script Name_ field  
+  ![](./images/manual/promptmatrixname.png)
+  - Next, take note of the `run` definiton paying attention to the values after the _self_ and _p_ arguments, as well as the `ui` definition to determine the order and type of paramter values expected.  
+  ![](./images/manual/promptmatrixpyargs.png)
+    - The first two values, _put\_at\_start_ and _different\_seeds_, are _Checkboxes_ in webUI which translates into a bool for API purposes.
+    - The next two values, _prompt\_type_ and _variations\_delimiter_ are string enums which only accept the values as shown in the `gr.Radio(["value1", "valueX"])` arguments.
+    - The last value, _margin\_size_, is an int which accepts any value between the listed minimum and maximum values.
+  - Armed with this knowledge, fill in the _Script Args_ field with your desired values for the parameters.  
+  ![](./images/manual/promptmatrixoowrongargs.png)
+  - Uh oh.  
+  ![](./images/manual/promptmatrixerror.png)
+  - Seems we've made a mistake.  Let's inspect the A1111 webUI console.  
+  ![](./images/manual/promptmatrixerrorconsole.png)
+  - "Dash" isn't an accepted parameter for the "_variations\_delimiter_".  Correct that to either of the listed values in the arguments defined in the script's Python source.  
+  ![](./images/manual/promptmatrixooargs.png)
+  - That's better... i think?  
+  ![](./images/manual/promptmatrixsuccess.png)
+  - You can of course then scroll through the resultant individual images as desired like usual.
+
+  Scripts are, as mentioned, still a work-in-progress and may not be perfectly stable or function as expected like they do in webUI natively.  Please feel free to [open a new issue](https://github.com/zero01101/openOutpaint/issues/new?assignees=zero01101%2C+seijihariki&labels=bug&template=bug_report.yml&title=%5BBug%5D%3A+) for any problems discovered.
 
 ## Toolbox
 
@@ -338,7 +384,11 @@ _Please see the general [context menu section](#context-menu) for common context
 - _Invert Mask_: enables or disables A1111 mask inversion - _red_ masks have their contents mutated, while _blue_ masks have their contents preserved. See [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#masking-mode) for further details.
 - _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Keep Unmasked_: mainly useful for unsynced resolution/cursor size scenarios with cursor sizes much larger than the render resolution, to increase inference knowledge of surrounding area - however, this brought the side effect of lowering the resolution of the entire targeted region, as Stable Diffusion was, in essence, working with an image downscaled to the resolution slider value, regardless of the cursor size. This option employs replacement of unmasked pixels with the original resolution content after dream completion. See [here](https://github.com/zero01101/openOutpaint/issues/99) for more context and information.
+- _Remove Identical/BG Pixels_: if enabled, attempts to remove pixels in generated dreams that are identical (or as close as determined by parameters) from the existing content within the reticle.  This is somewhat janky and experimental.  
+![](./images/manual/bgcarve.gif)  
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
+- _BG Remove Blur_: sets the pixel width of a Gaussian blur over the "background" image content. Only available if "Remove Identical/BG Pixels" is enabled.
+- _BG Remove Threshold_: sets the minimul RGB channel value delta to remove "identical" pixels from generated dreams. Only available if "Remove Identical/BG Pixels" is enabled.
 - _Outpaint Type_: allows you to set the img2img type applied to outpainting, separately from the type applied to inpainting. "Original" is strongly suggested to be avoided for outpainting. Example using default openOutpaint prompts, DDIM, 30 steps, seed 2346, runwayML inpainting 1.5, CFG 7, outpainting vertically for 192px:
   | initial image | fill | original | latent noise | latent nothing |
   | --- | --- | --- | --- | --- |
@@ -374,12 +424,16 @@ _Please see the general [context menu section](#context-menu) for common context
   - **_If you are using img2img over a color brush sketch with "affect mask" enabled, disable this option._**
 - _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Keep Unmasked_: mainly useful for unsynced resolution/cursor size scenarios with cursor sizes much larger than the render resolution, to increase inference knowledge of surrounding area - however, this brought the side effect of lowering the resolution of the entire targeted region, as Stable Diffusion was, in essence, working with an image downscaled to the resolution slider value, regardless of the cursor size. This option employs replacement of unmasked pixels with the original resolution content after dream completion. See [here](https://github.com/zero01101/openOutpaint/issues/99) for more context and information.
+- _Remove Identical/BG Pixels_: if enabled, attempts to remove pixels in generated dreams that are identical (or as close as determined by parameters) from the existing content within the reticle.  This is somewhat janky and experimental.  
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
+- _BG Remove Blur_: sets the pixel width of a Gaussian blur over the "background" image content. Only available if "Remove Identical/BG Pixels" is enabled.
+- _BG Remove Threshold_: sets the minimul RGB channel value delta to remove "identical" pixels from generated dreams. Only available if "Remove Identical/BG Pixels" is enabled.
 - _Inpaint Type_: allows you to set the img2img type applied to inpainting. "Original" is suggested for inpainting. Example using default openOutpaint prompts, DDIM, 30 steps, seed 9865, runwayML inpainting 1.5, CFG 7, denoising .7, border mask gradient enabled, keep border size 64:
   | initial image and mask | fill | original | latent noise | latent nothing |
   | --- | --- | --- | --- | --- |
   | ![](./images/manual/inpainttestfish.png) | ![](./images/manual/inpaintfill.png) | ![](./images/manual/inpaintoriginal.png) | ![](./images/manual/inpaintlatentnoise.png) | ![](./images/manual/inpaintlatentnothing.png) |
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
+- _iP2P Image CFG Scale_: if you have the Instruct-Pix2Pix model loaded, this parameter sets the "Image CFG Scale" value in webUI's img2img tab. If the Instruct-Pix2Pix model is not being used, this slider should not have any affect whatsoever.
 - _Inpaint Full Resolution_: enables or disables A1111 ~~full resolution~~ "only masked area" inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-area) for further details.
   | enabled | disabled |
   | --- | --- |
@@ -509,6 +563,14 @@ This tool does not use the common reticle cursor, but instead uses a crosshair a
 ![](./images/manual/stampcontext.png)
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement. Please see the general [context menu section](#context-menu) for common context icon information.
+- _Flip Stamp_: flips the stamp along the vertical axis
+  | enabled | disabled |
+  | --- | --- | 
+  | ![](./images/manual/flipdisabled.png) | ![](./images/manual/flipenabled.png) | 
+- _Mirror Stamp_: mirrors the stamp along the horizontal axis
+  | enabled | disabled |
+  | --- | --- | 
+  | ![](./images/manual/mirrordisabled.png) | ![](./images/manual/mirrorenabled.png) | 
 - _Scale_ slider: adjusts the size of the stamped resource, from 0.01x to 10x. Affected by scrollwheel/gesture.
 - _Resource Browser_: the current resources available for stamping. Click a resource to select it, click it again to unselect it. Double-click the title to rename.
   - Hovering the mouse cursor over a resource will display a preview of the image
