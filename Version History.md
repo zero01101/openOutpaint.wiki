@@ -37,4 +37,4 @@
 | [0.0.13.2](https://github.com/zero01101/openOutpaint/commit/bd5581fdbf3a7dbe1637ece4684a0fb18129aacd) | removal of hacky upscalers API request entirely, endpoint now reliably returns correct upscalers <3 still falls back to hardcoded list in case of error response |
 | [0.0.14](https://github.com/zero01101/openOutpaint/commit/c7a68f3e37eaea954f0ce0030438e47ec9659848) | workspaces! activity log! |
 | [0.0.14.1](https://github.com/zero01101/openOutpaint/commit/6bc3043fc34bde27f33c536fb3987d799371c531) | custom alert notifications, autozoom on send, stamp mirror option |
-| [0.0.15]() | base script support, instructPix2Pix image CFG param that needs to learn how to hide, stamp flip/mirror options, auto-layer-per-dream option, pretty crappy background delete option, ability to favorite images from batches returned |
+| [0.0.15](https://github.com/zero01101/openOutpaint/commit/c0e936f2166e8d055a88a30911d57d7094a79a74) | base script support, instructPix2Pix image CFG param that needs to learn how to hide, stamp flip/mirror options, auto-layer-per-dream option, pretty crappy background delete option, ability to favorite images from batches returned |
