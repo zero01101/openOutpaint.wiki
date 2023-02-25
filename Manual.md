@@ -563,11 +563,11 @@ This tool does not use the common reticle cursor, but instead uses a crosshair a
 ![](./images/manual/stampcontext.png)
 
 - _Snap to Grid_: enables or disables grid snapping for crosshair placement. Please see the general [context menu section](#context-menu) for common context icon information.
-- _Flip Stamp_: flips the stamp along the vertical axis
+- _Flip Stamp_: flips the stamp along the vertical axis (keyboard shortcut [`-`])
   | enabled | disabled |
   | --- | --- | 
   | ![](./images/manual/flipdisabled.png) | ![](./images/manual/flipenabled.png) | 
-- _Mirror Stamp_: mirrors the stamp along the horizontal axis
+- _Mirror Stamp_: mirrors the stamp along the horizontal axis (keyboard shortcut [`=`])
   | enabled | disabled |
   | --- | --- | 
   | ![](./images/manual/mirrordisabled.png) | ![](./images/manual/mirrorenabled.png) | 
