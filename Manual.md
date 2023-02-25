@@ -331,7 +331,7 @@ Using a custom script generally requires you to inspect the script's _.py_ file 
   ![](./images/manual/promptmatrixtitle.png)  
   - Enter it as shown into the _Script Name_ field  
   ![](./images/manual/promptmatrixname.png)
-  - Next, take note of the `run` definiton paying attention to the values after the _self_ and _p_ arguments, as well as the `ui` definition to determine the order and type of paramter values expected.  
+  - Next, take note of the `run` definiton paying attention to the values and the order in which they're expected after the _self_ and _p_ arguments, as well as the `ui` definition to determine the type of paramter values expected.  
   ![](./images/manual/promptmatrixpyargs.png)
     - The first two values, _put\_at\_start_ and _different\_seeds_, are _Checkboxes_ in webUI which translates into a bool for API purposes.
     - The next two values, _prompt\_type_ and _variations\_delimiter_ are string enums which only accept the values as shown in the `gr.Radio(["value1", "valueX"])` arguments.
