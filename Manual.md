@@ -385,7 +385,7 @@ _Please see the general [context menu section](#context-menu) for common context
 - _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Keep Unmasked_: mainly useful for unsynced resolution/cursor size scenarios with cursor sizes much larger than the render resolution, to increase inference knowledge of surrounding area - however, this brought the side effect of lowering the resolution of the entire targeted region, as Stable Diffusion was, in essence, working with an image downscaled to the resolution slider value, regardless of the cursor size. This option employs replacement of unmasked pixels with the original resolution content after dream completion. See [here](https://github.com/zero01101/openOutpaint/issues/99) for more context and information.
 - _Remove Identical/BG Pixels_: if enabled, attempts to remove pixels in generated dreams that are identical (or as close as determined by parameters) from the existing content within the reticle.  This is somewhat janky and experimental.  
-![](./images/manual/bgcarve.gif)  
+![](./images/manual/bgcarvedream.gif)  
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
 - _BG Remove Blur_: sets the pixel width of a Gaussian blur over the "background" image content. Only available if "Remove Identical/BG Pixels" is enabled.
 - _BG Remove Threshold_: sets the minimul RGB channel value delta to remove "identical" pixels from generated dreams. Only available if "Remove Identical/BG Pixels" is enabled.
@@ -424,7 +424,8 @@ _Please see the general [context menu section](#context-menu) for common context
   - **_If you are using img2img over a color brush sketch with "affect mask" enabled, disable this option._**
 - _Preserve Brushed Masks_: if enabled, prevents masks drawn on the image from being automatically removed after the dream is generated.
 - _Keep Unmasked_: mainly useful for unsynced resolution/cursor size scenarios with cursor sizes much larger than the render resolution, to increase inference knowledge of surrounding area - however, this brought the side effect of lowering the resolution of the entire targeted region, as Stable Diffusion was, in essence, working with an image downscaled to the resolution slider value, regardless of the cursor size. This option employs replacement of unmasked pixels with the original resolution content after dream completion. See [here](https://github.com/zero01101/openOutpaint/issues/99) for more context and information.
-- _Remove Identical/BG Pixels_: if enabled, attempts to remove pixels in generated dreams that are identical (or as close as determined by parameters) from the existing content within the reticle.  This is somewhat janky and experimental.  
+- _Remove Identical/BG Pixels_: if enabled, attempts to remove pixels in generated dreams that are identical (or as close as determined by parameters) from the existing content within the reticle.  This is ~~somewhat~~ janky and experimental.  
+![](./images/manual/bgcarvei2i.gif)  
 - _Keep Unmasked Blur_: sets the pixel width of a Gaussian blur over the border of mask brushed inpaint regions and surrounding unmasked dream. Only available if "Keep Unmasked" is enabled.
 - _BG Remove Blur_: sets the pixel width of a Gaussian blur over the "background" image content. Only available if "Remove Identical/BG Pixels" is enabled.
 - _BG Remove Threshold_: sets the minimul RGB channel value delta to remove "identical" pixels from generated dreams. Only available if "Remove Identical/BG Pixels" is enabled.
