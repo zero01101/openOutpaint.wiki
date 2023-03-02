@@ -237,7 +237,7 @@ With that in mind, if you're trying to do something particularly complex requiri
 
 - The _Mask blur_ input sets the `mask_blur` value for any img2img API requests. Defaults to `0`
 
-- The _Smooth Rendering_ option isn't Stable Diffusion-specific - it controls the [CSS image-rendering property](https://developer.mozilla.org/en-US/docs/Web/CS../image-rendering) if your browser supports it. See [MDN](https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look) for further information.
+- The _Smooth Rendering_ option isn't Stable Diffusion-specific - it controls the [CSS image-rendering property](https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering) if your browser supports it. See [MDN](https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look) for further information.
 
 ### Save/Upscaling
 
