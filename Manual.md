@@ -129,7 +129,7 @@ Favorited images will be displayed with an asterisk in the X/Y (index) button.
 
 ---
 
-- The _Workspaces_ section at the very top of the main menu options allows you to save/load/import/export sessions, including layers, history, canvas size, etc.  
+- The _Workspaces_ section at the very top of the main menu options allows you to save/load/import/export sessions, including layers, history, canvas size, etc.  Think of it like a savestate or snapshot of your current progress.  After making any change to the `Default` empty canvas, clicking the "save workspace" button will present an input dialog for the new workspace's save name, which leaves the `Default` worksppace unaffected.  
   - Clicking the "..." button presents additional options. Left-to-right:
     - Save Workspace
     - Rename Workspace
