@@ -435,7 +435,7 @@ _Please see the general [context menu section](#context-menu) for common context
   | ![](./images/manual/inpainttestfish.png) | ![](./images/manual/inpaintfill.png) | ![](./images/manual/inpaintoriginal.png) | ![](./images/manual/inpaintlatentnoise.png) | ![](./images/manual/inpaintlatentnothing.png) |
 - _Denoising Strength_: sets the A1111 img2img denoising strength value
 - _iP2P Image CFG Scale_: if you have the Instruct-Pix2Pix model loaded, this parameter sets the "Image CFG Scale" value in webUI's img2img tab. If the Instruct-Pix2Pix model is not being used, this slider should not have any affect whatsoever.
-- _Inpaint Full Resolution_: enables or disables A1111 ~~full resolution~~ "only masked area" inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-area) for further details.
+- _Inpaint Full Resolution_: enables or disables A1111 ~~full resolution~~ "only masked area" inpainting - see [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#inpaint-area) for further details.  The reticle size and render resolution must match if this is enabled.
   | enabled | disabled |
   | --- | --- |
   | ![](./images/manual/inpaintfullresolutionenabled.png) | ![](./images/manual/inpaintfullresolutiondisabled.png)
