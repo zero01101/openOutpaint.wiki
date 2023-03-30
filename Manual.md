@@ -539,6 +539,9 @@ For instance, given the following image content and layer structure with "sea 1"
   | ----------------------------------- | ----------------------------------- |
   | ![](./images/manual/selvsvis02.png) | ![](./images/manual/selvsvis03.png) |
 
+- _Send To_ selector (extension only): allows you to send the selected image content directly back to an existing webUI tab (i.e. extras, img2img)
+
+
 ### Stamp
 
 ![](./images/manual/stamptool.png)
