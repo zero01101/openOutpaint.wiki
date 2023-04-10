@@ -39,3 +39,5 @@
 | [0.0.14.1](https://github.com/zero01101/openOutpaint/commit/6bc3043fc34bde27f33c536fb3987d799371c531) | custom alert notifications, autozoom on send, stamp mirror option |
 | [0.0.15](https://github.com/zero01101/openOutpaint/commit/c0e936f2166e8d055a88a30911d57d7094a79a74) | base script support, instructPix2Pix image CFG param that needs to learn how to hide, stamp flip/mirror options, auto-layer-per-dream option, pretty crappy background delete option, ability to favorite images from batches returned |
 | [0.0.15.1](https://github.com/zero01101/openOutpaint/commit/5fb01c901f36cb911299ce5bca2cdd6accbeed95) | fixes "send to" buttons for webUI gradio update, moves smooth rendering to config/options |
+| [0.0.15.2](https://github.com/zero01101/openOutpaint/commit/64bc673f45bca1970280cb330b4116ec31ee87ed) | adds reset zoom buttons, fixes `save vis`/`vis to resource` buttons shoddily |
+| [0.0.15.3](https://github.com/zero01101/openOutpaint/commit/05aa2bef5fd48d05cf5ae278510981e15dd05b02) | adds mirror button to select tool as well | 
