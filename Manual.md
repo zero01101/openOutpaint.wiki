@@ -1,6 +1,6 @@
 # openOutpaint Usage Manual
 
-Current against: v0.0.15
+Current against: v.20230xxx
 
 ## Nearly universal controls
 
@@ -13,6 +13,7 @@ Current against: v0.0.15
 | [`S`]               | marquee select tool keyboard shortcut                                                              | ![](./images/manual/selecttool.png)       |
 | [`U`]               | image stamp/upload tool keyboard shortcut                                                          | ![](./images/manual/stamptool.png)        |
 | [`N`]               | interrogate tool keyboard shortcut                                                                 | ![](./images/manual/interrogatetool.png)  |
+| [`DEL`]             | Clears painted/brushed masks                                                                       | ![](./images/manual/clearbutton.png)      |
 | [`CTRL`]+[`Z`]      | Undo last action (same as History Palette "undo" button)                                           | ![](./images/manual/undobutton.png)       |
 | [`CTRL`]+[`Y`]      | Redo last action (same as History Palette "redo" button)                                           | ![](./images/manual/redobutton.png)       |
 | {mouse scrollwheel} | Changes the size of the cursor reticle/mask brush - text changes to "brush size" for brushed tools | ![](./images/manual/cursorsizeslider.png) |
@@ -113,7 +114,7 @@ Favorited images will be displayed with an asterisk in the X/Y (index) button.
 
 #### Gear
 
-- Clicking the _Gear Icon_ on the title bar will open a new window where you can set a preferred resolution, maximum steps value, and minimum/maximum CFG values which will be applied upon refreshing the page. You can also toggle _Lie to HRfix_ which does not require a refresh.
+- Clicking the _Gear Icon_ on the title bar will open a modal window where you can modify various settings. Options with textbox inputs require a refresh to apply.
 
 ![](./images/manual/settingswindow.png)
 
@@ -126,6 +127,9 @@ Favorited images will be displayed with an asterisk in the X/Y (index) button.
   - A 512x512 reticle with the HRfix scale factor mistakenly left on 4 will send the API a request for a 128x128 image, upscaled 4x. This will almost undoubtedly look horrible.
   - An upscaling factor of 1x will will result in no change to the resolution, but it does... something to the image, and it's generally unpleasant.
 - _New Layer per Dream_: automatically creates a new layer for each dream or img2img operation performed if enabled
+- _Smooth Rendering_: controls the [CSS image-rendering property](https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering) if your browser supports it. See [MDN](https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look) for further information.
+- _+ Button Updates Prompt_: if disabled, the [`+`] button will use the same prompt values that the original dream request featured. Enabling this option re-inspects the prompt fields each time [`+`] is clicked
+- _Jumpt to 1st New on +_: if enabled, jumps to the first new image returned from webUI after [`+`] is clicked instead of remaining on the image currently being considered
 
 ---
 
@@ -178,6 +182,12 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 - The _Sampler_ selector allows you to choose your preferred SD sampler. The list of these is updated when openOutpaint is started or refreshed.
 
 - The _Seed_ input allows you to set the seed value or leave it randomized. Defaults to `-1`
+
+- The _Lora_ selector allows you to choose one (or more) loras to apply to your prompt.  This is exceptionally remedial and simply adds the appropriate `<lora:loraname:strength>` syntax to the prompt for each lora selected, with a default strength of 1.
+
+- The _Enable Refiner_ checkbox does as it says and adds the refiner options to the request, as well as enabling the related options: 
+  - _Refiner Model_: select a refiner model to switch to
+  - _Refiner Switch At_: set your percentage at which percentage in the diffusion stage the refiner takes over
 
 ---
 
@@ -237,7 +247,29 @@ With that in mind, if you're trying to do something particularly complex requiri
 
 - The _Mask blur_ input sets the `mask_blur` value for any img2img API requests. Defaults to `0`
 
-- The _Smooth Rendering_ option isn't Stable Diffusion-specific - it controls the [CSS image-rendering property](https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering) if your browser supports it. See [MDN](https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look) for further information.
+### Extensions 
+
+![](./images/manual/extensionssettings.png)
+
+- The _Dynamic Prompts_ checkbox simply enables/disables the Dynamic Prompts extension if enabled, allowing for its syntax in prompt fields.
+- The _ControlNet In/Outpainting_ checkbox enables a few options for using ControlNet inpaint models:
+  - _Inpaint Preprocessor_: Allows you to select which of the preprocessors to use - only displays those with _inpaint_ in the title
+  - _Model_: Allows you to select which installed model to use - only displays those with _inpaint_ in the title
+  - _Inpaint Mode_: Allows you to select which control mode to use - `balanced`, `+prompt` ("My prompt is more important"), and `+cn` ("ControlNet is more important")
+  - _Resize Mode_: Allows you to select which resize mode to use - `resize` ("Just Resize"), `+crop` ("Crop and Resize"), and `+fill` ("Resize and Fill")
+- If you have >=2 ControlNet units enabled in your A1111 webUI settings, enabling the _Reference as 1st CN Unit_ checkbox will move the inpainting module to unit 2 and enable "Reference Only" as model 1, and exposes the following options:  
+    - _Reference Preprocessor_: Allows you to select which of the preprocessors to use - only displays those with _reference_ in the title
+    - _Reference Fidelity_: Allows you to set your preferred style fidelity ratio - only applies in "balanced" reference mode
+    - _Reference Mode_: Allows you to select which control mode to use - `balanced`, `+prompt` ("My prompt is more important"), and `+cn` ("ControlNet is more important")
+
+ControlNet In/Outpainting is _enormously powerful_ and allows you to not only use non-inpainting models with openOutpaint easily, but also supports promptless in/outpainting.  
+Example videos using non-inpainting checkpoints and promptless operation:
+ - [Outpainting](https://github.com/zero01101/openOutpaint/assets/1649724/4fbbc27f-9e34-46a8-8f6d-b0718587c9cd)
+ - [Inpainting](https://github.com/zero01101/openOutpaint/assets/1649724/b90a8e08-38bd-48aa-8f08-7313708781aa)
+
+Please see ([a](https://github.com/Mikubill/sd-webui-controlnet/discussions/1464), [b](https://github.com/Mikubill/sd-webui-controlnet/discussions/1143), [c](https://github.com/Mikubill/sd-webui-controlnet/discussions/1597)) for further details regarding ControlNet operation.  
+
+The _Reference as 1st CN Unit_ is kind of weirdly not useful, as generally an unrelated image would be supplied to the reference preprocessors to try and drive output to look more similar to what was provided, and in openOutpaint it simply sends the contents under the reticle as that reference image, which i _guess_ might be handy if your img2img denoise is really high and you want to at least keep the same color scheme?  
 
 ### Save/Upscaling
 
@@ -294,6 +326,8 @@ Note in the example image, step 6 is currently highlighted. Steps 7 and 8 are no
 ![](./images/manual/layerspalette.png)
 
 Dream canvas layers can be managed here. Layer use is optional but _strongly recommended_ particularly for color sketch work.
+
+The top-right icon on the title bar will reset the canvas zoom to 1x in the event you've zoomed in or out.  
 
 Each layer (except the default bottom layer) has a trash can icon to delete the layer, and an eye icon to enable/disable layer visibility.
 
@@ -465,7 +499,7 @@ Please note that mask brush actions are not "historical" items and will not appe
 - _Brush Size_: adjusts the size of the brush blob, can also be controlled using mousewheel scrolling
 - _Brush Opacity_: adjusts the opacity of the painted brushstrokes, which can affect resultant output
 - _Brush Blur_: adjusts the edge blurring of the painted brushstrokes, which can affect resultant output
-- _Clear_ button: clears all painted mask brushstrokes
+- _Clear_ button: clears all painted mask brushstrokes (keyboard shortcut [`DEL`])
 - _Preview_ button: causes painted masks to become opaque white for easier visibility
 
 ### Color Brush
@@ -521,6 +555,10 @@ This tool does not use the common reticle cursor, but instead uses a crosshair.
   | enabled | disabled |
   | --- | --- |
   | ![](./images/manual/keepaspectratioenabled.png) | ![](./images/manual/keepaspectratiodisabled.png)
+- _Mirror Selection_: if enabled, horizontally mirrors the selected image 
+  | enabled | disabled |
+  | --- | --- |
+  | ![](./images/manual/horizmirrorenabled.png) | ![](./images/manual/horizmirrordisabled.png)
 - _Use Clipboard_: will be disabled entirely if unsupported by your browser's privacy/security settings. Allows you to copy selected region to your system clipboard using [`CTRL`]+[`C`], or paste image data onto the canvas using [`CTRL`]+[`V`].
   | enabled | disabled |
   | --- | --- |

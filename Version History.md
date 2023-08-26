@@ -41,3 +41,7 @@
 | [0.0.15.1](https://github.com/zero01101/openOutpaint/commit/5fb01c901f36cb911299ce5bca2cdd6accbeed95) | fixes "send to" buttons for webUI gradio update, moves smooth rendering to config/options |
 | [0.0.15.2](https://github.com/zero01101/openOutpaint/commit/64bc673f45bca1970280cb330b4116ec31ee87ed) | adds reset zoom buttons, fixes `save vis`/`vis to resource` buttons shoddily |
 | [0.0.15.3](https://github.com/zero01101/openOutpaint/commit/05aa2bef5fd48d05cf5ae278510981e15dd05b02) | adds mirror button to select tool as well | 
+| [20230708](https://github.com/zero01101/openOutpaint/commit/071ed031f188595cd1605df836e70b864e608670) | adds remedial lora support, controlnet in/outpaint, dynamic prompts, "sdxl support" which is currently terrible, change versioning style to dated (notes reflect latest dotted "build") |
+| [20230715](https://github.com/zero01101/openOutpaint/commit/6461e3b9904216b77d2161fc7e2708c4ca7da1b4) | adds controlnet reference-only which is probably ill-advised |
+| [20230812](https://github.com/zero01101/openOutpaint/commit/e5dfa4fa932bc69bdabac3cde668c39676973ae3) | adds option to automatically jump to requested "more" images via [`+`] button, option to respect updated prompts on same |
+| [20230xxx](http://) | adds [`DEL`] key shortcut to clear brushed masks, refiner model/switch param support |  
