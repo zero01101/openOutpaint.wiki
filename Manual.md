@@ -251,8 +251,8 @@ With that in mind, if you're trying to do something particularly complex requiri
 
 ![](./images/manual/extensionssettings.png)
 
-- The _Dynamic Prompts_ checkbox simply enables/disables the Dynamic Prompts extension if enabled, allowing for its syntax in prompt fields.
-- The _ControlNet In/Outpainting_ checkbox enables a few options for using ControlNet inpaint models:
+- The _Dynamic Prompts_ checkbox simply enables/disables the [Dynamic Prompts extension](https://github.com/adieyal/sd-dynamic-prompts) if enabled, allowing for its syntax in prompt fields.
+- The _ControlNet In/Outpainting_ checkbox enables a few options for using [ControlNet](https://github.com/Mikubill/sd-webui-controlnet) inpaint models:
   - _Inpaint Preprocessor_: Allows you to select which of the preprocessors to use - only displays those with _inpaint_ in the title
   - _Model_: Allows you to select which installed model to use - only displays those with _inpaint_ in the title
   - _Inpaint Mode_: Allows you to select which control mode to use - `balanced`, `+prompt` ("My prompt is more important"), and `+cn` ("ControlNet is more important")
