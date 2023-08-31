@@ -20,7 +20,7 @@ Current against: v.20230831.x
 
 ## Requirements
 
-As we rely on AUTOMATIC1111 webUI for all Stable Diffusion operations, openOutpaint carries largely identical requirements to A1111 webUI. An RTX-series GPU is recommended. You will also need a Stable Diffusion model specifically aware of inpainting. [RunwayML's 1.5 inpainting model](https://huggingface.co/runwayml/stable-diffusion-inpainting) and [StabilityAI's 2.0 inpainting model](https://huggingface.co/stabilityai/stable-diffusion-2-inpainting/tree/main) are _strongly_ recommended.
+As we rely on AUTOMATIC1111 webUI for all Stable Diffusion operations, openOutpaint carries largely identical requirements to A1111 webUI. An RTX-series GPU is recommended. You will also need a Stable Diffusion model specifically aware of inpainting. [RunwayML's 1.5 inpainting model](https://huggingface.co/runwayml/stable-diffusion-inpainting) and [StabilityAI's 2.0 inpainting model](https://huggingface.co/stabilityai/stable-diffusion-2-inpainting/tree/main) are _strongly_ recommended for base usage - the [ControlNet in/outpainting](#extensions) extension functionality allows you to use _ANY_ SD1.x model, inpainting or not.
 
 ## webUI Launch Script / COMMANDLINE_ARGS
 
@@ -187,7 +187,7 @@ Most of the following fields are common to Stable Diffusion inherently and some 
 
 - The _Enable Refiner_ checkbox does as it says and adds the refiner options to the request, as well as enabling the related options: 
   - _Refiner Model_: select a refiner model to switch to
-  - _Refiner Switch At_: set your percentage at which percentage in the diffusion stage the refiner takes over
+  - _Refiner Switch At_: set the percentage at which point in the diffusion stage the refiner is passed the noisy latents
 
 ---
 
