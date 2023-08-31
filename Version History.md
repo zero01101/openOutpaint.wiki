@@ -44,4 +44,4 @@
 | [20230708](https://github.com/zero01101/openOutpaint/commit/071ed031f188595cd1605df836e70b864e608670) | adds remedial lora support, controlnet in/outpaint, dynamic prompts, "sdxl support" which is currently terrible, change versioning style to dated (notes reflect latest dotted "build") |
 | [20230715](https://github.com/zero01101/openOutpaint/commit/6461e3b9904216b77d2161fc7e2708c4ca7da1b4) | adds controlnet reference-only which is probably ill-advised |
 | [20230812](https://github.com/zero01101/openOutpaint/commit/e5dfa4fa932bc69bdabac3cde668c39676973ae3) | adds option to automatically jump to requested "more" images via [`+`] button, option to respect updated prompts on same |
-| [20230xxx](http://) | adds [`DEL`] key shortcut to clear brushed masks, refiner model/switch param support |  
+| [20230801](https://github.com/zero01101/openOutpaint/commit/4e3b11c5c34b4b4eda920d230916ad44bb67a89f) | adds [`DEL`] key shortcut to clear brushed masks, refiner model/switch param support |  
