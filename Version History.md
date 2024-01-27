@@ -46,4 +46,5 @@
 | [20230812](https://github.com/zero01101/openOutpaint/commit/e5dfa4fa932bc69bdabac3cde668c39676973ae3) | adds option to automatically jump to requested "more" images via [`+`] button, option to respect updated prompts on same |
 | [20230831](https://github.com/zero01101/openOutpaint/commit/4e3b11c5c34b4b4eda920d230916ad44bb67a89f) | adds [`DEL`] key shortcut to clear brushed masks, refiner model/switch param support |  
 | [20231209](https://github.com/zero01101/openOutpaint/commit/89997ac1e1952bb8c1e5b7909ed3f3f98c14a1dd) | absolutely miniscule fix for + button localstorage value loading |
-| [20231216](https://github.com/zero01101/openOutpaint/commit/5ab59ca7fa80c6e1e87f8dbf317174e77560ede1) | fixes keep unmasked blur/bg remove slider visibility on page (re)render, fixes resize handles/[277](https://github.com/zero01101/openOutpaint/issues/277)
+| [20231216](https://github.com/zero01101/openOutpaint/commit/5ab59ca7fa80c6e1e87f8dbf317174e77560ede1) | fixes keep unmasked blur/bg remove slider visibility on page (re)render, fixes resize handles/[277](https://github.com/zero01101/openOutpaint/issues/277) |
+| [20230127](https://github.com/zero01101/openOutpaint/commit/4b9fbedcfd9d200614841b4787b8ba040cb1735d) | adds handy upscale-to-resource button |

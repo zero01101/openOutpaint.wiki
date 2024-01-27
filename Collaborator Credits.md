@@ -14,7 +14,7 @@
 
 - [@patrickas](https://github.com/patrickas) - [promptless expando canvas shortcut](https://github.com/zero01101/openOutpaint/pull/173)
 
-- [@Hangover3832](https://github.com/Hangover3832) - [slider visibility and selection resize handle fixes](https://github.com/zero01101/openOutpaint/pull/276)
+- [@Hangover3832](https://github.com/Hangover3832) - [slider visibility and selection resize handle fixes](https://github.com/zero01101/openOutpaint/pull/276), [upscale to resource](https://github.com/zero01101/openOutpaint/pull/278)
 
 - my sister-in-law annette for giving the step-by-step one hell of a once-over and giving me a ton of valuable feedback from the perspective of someone who had literally never heard of stable diffusion until i shoved my software in front of her and demanded HERE READ THIS AND FOLLOW THE DIRECTIONS EXACTLY AS THEY SAY of her
 
