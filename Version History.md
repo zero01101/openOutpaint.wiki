@@ -48,4 +48,4 @@
 | [20231209](https://github.com/zero01101/openOutpaint/commit/89997ac1e1952bb8c1e5b7909ed3f3f98c14a1dd) | absolutely miniscule fix for + button localstorage value loading |
 | [20231216](https://github.com/zero01101/openOutpaint/commit/5ab59ca7fa80c6e1e87f8dbf317174e77560ede1) | fixes keep unmasked blur/bg remove slider visibility on page (re)render, fixes resize handles/[277](https://github.com/zero01101/openOutpaint/issues/277) |
 | [20230127](https://github.com/zero01101/openOutpaint/commit/4b9fbedcfd9d200614841b4787b8ba040cb1735d) | adds handy upscale-to-resource button |
-| [20240302](https://github.com/zero01101/openOutpaint/commit/c81eeeb3024620d31b213c0343c9cdfc8f7a975b) | adds soft inpainting controls |
+| [20240302](https://github.com/zero01101/openOutpaint/commit/c81eeeb3024620d31b213c0343c9cdfc8f7a975b) | adds soft inpainting controls, removes deprecated face restoration option |
