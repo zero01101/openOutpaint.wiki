@@ -49,3 +49,4 @@
 | [20231216](https://github.com/zero01101/openOutpaint/commit/5ab59ca7fa80c6e1e87f8dbf317174e77560ede1) | fixes keep unmasked blur/bg remove slider visibility on page (re)render, fixes resize handles/[277](https://github.com/zero01101/openOutpaint/issues/277) |
 | [20230127](https://github.com/zero01101/openOutpaint/commit/4b9fbedcfd9d200614841b4787b8ba040cb1735d) | adds handy upscale-to-resource button |
 | [20240302](https://github.com/zero01101/openOutpaint/commit/c81eeeb3024620d31b213c0343c9cdfc8f7a975b) | adds soft inpainting controls, removes deprecated face restoration option |
+| [20240413](https://github.com/zero01101/openOutpaint/commit/f12703aa1bf2c3d5d35d97e406c198ee9adbcbf4) | hurriedly adds minimum viable scheduler selector |
