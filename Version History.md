@@ -50,3 +50,7 @@
 | [20230127](https://github.com/zero01101/openOutpaint/commit/4b9fbedcfd9d200614841b4787b8ba040cb1735d) | adds handy upscale-to-resource button |
 | [20240302](https://github.com/zero01101/openOutpaint/commit/c81eeeb3024620d31b213c0343c9cdfc8f7a975b) | adds soft inpainting controls, removes deprecated face restoration option |
 | [20240413](https://github.com/zero01101/openOutpaint/commit/f12703aa1bf2c3d5d35d97e406c198ee9adbcbf4) | hurriedly adds minimum viable scheduler selector |
+| [20240427](https://github.com/zero01101/openOutpaint/commit/b5d89ab6856f1bf6bd921c50d200d03af9619370) | updates scheduler selector to API call | 
+| [20240807](https://github.com/zero01101/openOutpaint/commit/70d7a5ce5c1ba831a534da890c8612cb1c75d141) | ha ha ha apparently controlnet deprecated the `input_image` param and i didn't notice | 
+| [20240824](https://github.com/zero01101/openOutpaint/commit/e3ba498bdc145793f8e834001d723ead6d07c17c) | fixes repeated keypress, thanks and welcome back @seijihariki :D |
+| [20240831](https://github.com/zero01101/openOutpaint/commit/2c5759e8fc958ec24358df8cba7fd2cc375833a5) | fixes [293](https://github.com/zero01101/openOutpaint/issues/293), adds enormous [select tool overhaul](https://github.com/zero01101/openOutpaint/pull/295) holy crap  (thanks @Metachs!) |

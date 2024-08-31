@@ -16,6 +16,8 @@
 
 - [@Hangover3832](https://github.com/Hangover3832) - [slider visibility and selection resize handle fixes](https://github.com/zero01101/openOutpaint/pull/276), [upscale to resource](https://github.com/zero01101/openOutpaint/pull/278)
 
+- [@Metachs](https://github.com/Metachs) - [issue 293 fix](https://github.com/zero01101/openOutpaint/pull/294), [delightful select tool overhaul](https://github.com/zero01101/openOutpaint/pull/295)
+
 - my sister-in-law annette for giving the step-by-step one hell of a once-over and giving me a ton of valuable feedback from the perspective of someone who had literally never heard of stable diffusion until i shoved my software in front of her and demanded HERE READ THIS AND FOLLOW THE DIRECTIONS EXACTLY AS THEY SAY of her
 
 my sincerest thanks to these wonderful, generous, intelligent, attractive, fresh-scented individuals <3
